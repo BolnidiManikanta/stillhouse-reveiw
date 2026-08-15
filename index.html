@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stillhouse — Fine Art, Editorial &amp; Wedding Photography Studio</title>
+<meta name="description" content="An independent photography studio operating internationally across commissions, private archives, and editorial assignments." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bodoni+Moda:ital,opsz,wght@0,6..96,300;0,6..96,500;1,6..96,300&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,380;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@400;600&family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/stillhouse.css" />
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="aurora-bg"></div>
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"><span id="curLabel">View</span></div>
+
+<!-- 1. CAMERA APERTURE LOADER -->
+<div id="loader">
+  <div class="aperture-ring" id="loaderAperture">
+    <i class="aperture-blade"></i><i class="aperture-blade"></i><i class="aperture-blade"></i>
+    <i class="aperture-blade"></i><i class="aperture-blade"></i><i class="aperture-blade"></i>
+  </div>
+  <div class="lw" id="loaderWord">Stillhouse</div>
+  <div class="lline"><i id="loaderBar"></i></div>
+  <div class="lcount"><span id="loaderPct">0</span>% &mdash; APERTURE 1:1.4</div>
+</div>
+<script>
+  // FAILSAFE 1.2s AUTO-DISMISS: Ensures loader NEVER blocks website rendering under any circumstances
+  setTimeout(function(){
+    var l = document.getElementById('loader');
+    if(l && l.style.display !== 'none'){
+      l.style.opacity = '0';
+      l.style.pointerEvents = 'none';
+      setTimeout(function(){ l.style.display = 'none'; }, 400);
+    }
+  }, 1200);
+</script>
+
+<!-- FIXED EDITORIAL HEADER WITH UNIFIED LIQUID GLASS CTAS -->
+<header id="nav">
+  <a href="index.html" class="brand">Stillhouse<small>STUDIO</small></a>
+  <nav class="links">
+    <a href="work.html">Work</a>
+    <a href="services.html">Services</a>
+    <a href="projects.html">Projects</a>
+    <a href="films.html">Films</a>
+    <a href="archive.html">Archive</a>
+    <a href="about.html">Studio</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <a href="./admin-login" class="liquid-button liquid-button-dark sheen magnetic studio-auth-btn">Studio Login</a>
+    <a href="contact.html" class="liquid-button sheen magnetic">Enquire</a>
+    <button class="mobile-nav-toggle" id="mobileNavToggle">Menu</button>
+  </div>
+</header>
+
+<!-- Mobile Navigation Menu Overlay -->
+<div class="mobile-menu-overlay" id="mobileMenuOverlay">
+  <a href="index.html">Home</a>
+  <a href="work.html">Selected Work</a>
+  <a href="services.html">Services</a>
+  <a href="projects.html">Editorial Projects</a>
+  <a href="films.html">Films Archive</a>
+  <a href="archive.html">Visual Archive</a>
+  <a href="about.html">About Studio</a>
+  <a href="contact.html">Contact Us</a>
+</div>
+  <a href="#films">Films</a>
+  <a href="#archive">Visual Archive</a>
+  <a href="#about">The Studio</a>
+  <a href="#contact">Enquire</a>
+  <a href="./admin-login" class="studio-auth-btn" style="font-size:18px;color:var(--stone);margin-top:20px;">Studio Login</a>
+</div>
+
+<!-- EXPOSURE RAIL -->
+<aside id="rail">
+  <div class="readout">
+    <span class="fstop" id="railChapter">I — Arrival</span>
+    <span>STILLHOUSE / ISO 400</span>
+  </div>
+  <div class="stops" id="railStops"></div>
+</aside>
+
+<!-- ==========================================
+     SECTION CONTAINER 1: HOME VIEW
+     ========================================== -->
+<div id="home-section" class="site-section-view active-view" style="display:block !important;visibility:visible !important;opacity:1 !important;">
+  <!-- ==========================================
+       2. HERO — FULL SCREEN VISUAL (DEEP INK THEME)
+       ========================================== -->
+  <section id="hero" class="bg-ink">
+    <div class="media" id="heroMedia">
+      <img id="heroImg" src="./uploads/photos/krishna-hero-01.jpg" alt="Stillhouse Editorial Photography Hero" />
+      <div class="hero-haze-layer" id="heroHazeLayer"></div>
+      <div class="hero-glow-particles" id="heroGlowParticles"></div>
+      <div class="scene-light-flare flare-car1" id="flareCar1"></div>
+      <div class="scene-light-flare flare-car2" id="flareCar2"></div>
+      <div class="scene-light-flare flare-window" id="flareWindow"></div>
+      <div class="hero-lens-highlight" id="heroLensHighlight"></div>
+      <div class="hero-light-leak leak-champagne" id="heroLightLeak1"></div>
+    </div>
+
+    <div class="hero-inner wrap">
+      <div class="eyebrow hero-eyebrow" id="heroEyebrow" style="color:var(--stone-light);">Photography Studio — Volume One</div>
+      <h1 class="hero-title serif" id="heroTitle" style="color:var(--ivory);">
+        <span class="row"><span class="it" id="heroLine1">Light, held</span></span>
+        <span class="row"><span class="up" id="heroLine2">still.</span></span>
+      </h1>
+      <div class="hero-foot">
+        <p class="hero-sub" id="heroSub" style="color:var(--stone-light);">
+          A studio for fine art, editorial and wedding photography — built around waiting for the moment that refuses to end.
+        </p>
+        <div class="scroll-cue mono" style="color:var(--stone-light);">
+          <span>Scroll to Explore</span>
+          <div class="bar"><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE STRIP -->
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <span>London</span><span>Paris</span><span>New York</span><span>Cotswolds</span><span>Tokyo</span><span>Marfa</span><span>Milan</span>
+      <span>London</span><span>Paris</span><span>New York</span><span>Cotswolds</span><span>Tokyo</span><span>Marfa</span><span>Milan</span>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       2.5. SIGNATURE STORIES SHOWCASE SECTION (DARK INK THEME)
+       ========================================== -->
+  <section id="signature-stories" class="sig-exp-section bg-ink scene" style="border-top:1px solid rgba(251,249,244,0.1);display:block !important;visibility:visible !important;opacity:1 !important;">
+    <div class="sig-exp-header wrap">
+      <div class="eyebrow" style="color:var(--gold-soft);">CURATED PORTFOLIO &mdash; VOLUME TWO</div>
+      <h2 class="serif sig-exp-main-title">Signature <em>Stories</em></h2>
+      <p class="sig-exp-subtitle">Immersive editorial journeys captured across iconic global destinations.</p>
+    </div>
+
+    <div class="sig-exp-stage" id="sigExpStage">
+      <!-- Panel 1 -->
+      <div class="sig-exp-card active" data-index="0">
+        <div class="sig-exp-media">
+          <img src="./uploads/photos/krishna-ref-photo-007.jpg" alt="The Amalfi Elegance" loading="eager" />
+          <div class="sig-exp-media-vignette"></div>
+        </div>
+        <div class="sig-exp-content wrap">
+          <span class="sig-exp-label mono">01 &mdash; WEDDINGS</span>
+          <h3 class="serif sig-exp-title">The Amalfi <em>Elegance</em></h3>
+          <p class="sig-exp-desc">An intimate cliffside celebration overlooking the Tyrrhenian Sea, captured in soft Mediterranean light and timeless film tones.</p>
+          <div class="sig-exp-meta mono">POSITANO, ITALY &bull; FINE ART FILM STUDY</div>
+          <div style="font-size:13px;font-style:italic;color:var(--gold-soft);margin-top:10px;font-family:'Fraunces',serif;">"Captured during a quiet golden-hour ceremony overlooking the Tyrrhenian Sea."</div>
+        </div>
+      </div>
+
+      <!-- Panel 2 -->
+      <div class="sig-exp-card" data-index="1">
+        <div class="sig-exp-media">
+          <img src="./uploads/photos/krishna-ref-photo-008.jpg" alt="Château de Chantilly" loading="lazy" />
+          <div class="sig-exp-media-vignette"></div>
+        </div>
+        <div class="sig-exp-content wrap">
+          <span class="sig-exp-label mono">02 &mdash; DESTINATION STORIES</span>
+          <h3 class="serif sig-exp-title">Château de <em>Chantilly</em></h3>
+          <p class="sig-exp-desc">A grand royal estate romance framed by classical French architecture, reflective grand canals, and dusk champagne glow.</p>
+          <div class="sig-exp-meta mono">CHANTILLY, FRANCE &bull; ARCHITECTURAL ROMANCE</div>
+          <div style="font-size:13px;font-style:italic;color:var(--gold-soft);margin-top:10px;font-family:'Fraunces',serif;">"Framed against centuries-old limestone arches as dusk settled across Chantilly."</div>
+        </div>
+      </div>
+
+      <!-- Panel 3 -->
+      <div class="sig-exp-card" data-index="2">
+        <div class="sig-exp-media">
+          <img src="./uploads/photos/krishna-ref-photo-009.jpg" alt="Kyoto Sanctuary" loading="lazy" />
+          <div class="sig-exp-media-vignette"></div>
+        </div>
+        <div class="sig-exp-content wrap">
+          <span class="sig-exp-label mono">03 &mdash; EDITORIAL PORTRAITS</span>
+          <h3 class="serif sig-exp-title">Kyoto <em>Sanctuary</em></h3>
+          <p class="sig-exp-desc">Quiet morning ceremony studies tucked within bamboo groves and historic wooden shrines in the ancient capital.</p>
+          <div class="sig-exp-meta mono">KYOTO, JAPAN &bull; FINE ART PORTRAITURE</div>
+          <div style="font-size:13px;font-style:italic;color:var(--gold-soft);margin-top:10px;font-family:'Fraunces',serif;">"Tucked into quiet morning shadows before the temple gates opened."</div>
+        </div>
+      </div>
+
+      <!-- Panel 4 -->
+      <div class="sig-exp-card" data-index="3">
+        <div class="sig-exp-media">
+          <img src="./uploads/photos/krishna-ref-photo-010.jpg" alt="Highland Reverie" loading="lazy" />
+          <div class="sig-exp-media-vignette"></div>
+        </div>
+        <div class="sig-exp-content wrap">
+          <span class="sig-exp-label mono">04 &mdash; ENGAGEMENTS</span>
+          <h3 class="serif sig-exp-title">Highland <em>Reverie</em></h3>
+          <p class="sig-exp-desc">Atmospheric mist and dramatic mountain crests setting the scene for an editorial pre-wedding journey.</p>
+          <div class="sig-exp-meta mono">ISLE OF SKYE, SCOTLAND &bull; CINEMATIC LANDSCAPE</div>
+          <div style="font-size:13px;font-style:italic;color:var(--gold-soft);margin-top:10px;font-family:'Fraunces',serif;">"Windswept cliffs and low-hanging cloudscapes along the Scottish coast."</div>
+        </div>
+      </div>
+
+      <!-- Panel 5 -->
+      <div class="sig-exp-card" data-index="4">
+        <div class="sig-exp-media">
+          <img src="./uploads/photos/krishna-ref-photo-011.jpg" alt="Santorini Twilight" loading="lazy" />
+          <div class="sig-exp-media-vignette"></div>
+        </div>
+        <div class="sig-exp-content wrap">
+          <span class="sig-exp-label mono">05 &mdash; PRE-WEDDINGS</span>
+          <h3 class="serif sig-exp-title">Santorini <em>Twilight</em></h3>
+          <p class="sig-exp-desc">Sculptural white marble terraces bathed in golden hour warmth, reflecting volcanic coastlines.</p>
+          <div class="sig-exp-meta mono">OIA, GREECE &bull; AEGEAN LIGHT STUDY</div>
+          <div style="font-size:13px;font-style:italic;color:var(--gold-soft);margin-top:10px;font-family:'Fraunces',serif;">"Sun-bleached marble terraces reflecting warm Mediterranean dusk."</div>
+        </div>
+      </div>
+
+      <!-- Panel 6 -->
+      <div class="sig-exp-card" data-index="5">
+        <div class="sig-exp-media">
+          <img src="./uploads/photos/krishna-ref-photo-012.jpg" alt="Tuscan Sunsets" loading="lazy" />
+          <div class="sig-exp-media-vignette"></div>
+        </div>
+        <div class="sig-exp-content wrap">
+          <span class="sig-exp-label mono">06 &mdash; WEDDING FILMS</span>
+          <h3 class="serif sig-exp-title">Tuscan <em>Sunsets</em></h3>
+          <p class="sig-exp-desc">Rolling cypress-lined hills and centuries-old vineyards providing an ethereal backdrop for fine-art videography.</p>
+          <div class="sig-exp-meta mono">VAL D’ORCIA, ITALY &bull; 8K CINEMATOGRAPHY</div>
+          <div style="font-size:13px;font-style:italic;color:var(--gold-soft);margin-top:10px;font-family:'Fraunces',serif;">"Golden light washing across rolling cypress hills at twilight."</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage Navigation Controls -->
+    <div class="sig-exp-nav wrap mono">
+      <button class="sig-nav-btn prev" id="sigNavPrev" aria-label="Previous Experience">&larr; PREV</button>
+      <div class="sig-exp-indicators" id="sigExpIndicators">
+        <span class="sig-dot active" data-index="0"></span>
+        <span class="sig-dot" data-index="1"></span>
+        <span class="sig-dot" data-index="2"></span>
+        <span class="sig-dot" data-index="3"></span>
+        <span class="sig-dot" data-index="4"></span>
+        <span class="sig-dot" data-index="5"></span>
+      </div>
+      <button class="sig-nav-btn next" id="sigNavNext" aria-label="Next Experience">NEXT &rarr;</button>
+    </div>
+
+    <!-- Transition CTA into Selected Works -->
+    <div style="text-align:center;padding-top:40px;margin-top:40px;border-top:1px solid rgba(243,239,230,0.12);" data-reveal>
+      <div class="mono" style="font-size:11px;color:var(--gold-soft);letter-spacing:0.16em;margin-bottom:16px;">VOLUME I &mdash; ARCHIVAL PLATES &amp; MONOGRAPHS</div>
+      <a href="#work" class="liquid-button sheen magnetic">Explore Selected Works &rarr;</a>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       PHASE 1: FEATURED WEDDING STORY (VOGUE EDITORIAL)
+       ========================================== -->
+  <section id="featured-wedding-story" class="pad bg-ink scene" style="border-top:1px solid rgba(251,249,244,0.1);">
+    <div class="wrap">
+      <div class="eyebrow" style="color:var(--gold-soft);margin-bottom:16px;">FEATURED WEDDING STORY</div>
+      <div class="featured-story-hero" id="featuredStoryHeroCard">
+        <img src="./uploads/photos/krishna-ref-photo-001.jpg" alt="Eleanor & Arthur Lake Como Wedding" />
+        <div class="featured-story-vignette"></div>
+        <div class="featured-story-content">
+          <div class="mono" style="font-size:11px;letter-spacing:0.2em;color:var(--gold-soft);margin-bottom:12px;">DESTINATION WEDDING &bull; LAKE COMO, ITALY</div>
+          <h2 class="serif" style="font-size:clamp(36px,5.5vw,72px);line-height:1.06;margin-bottom:16px;color:var(--bone);">
+            Eleanor &amp; Arthur &mdash; <em>Villa d'Este</em>
+          </h2>
+          <p style="font-size:16px;line-height:1.65;color:rgba(243,239,230,0.85);margin-bottom:28px;max-width:560px;">
+            An intimate midsummer celebration tucked along the shores of Lake Como, framed by classical Italian architecture and dusk golden light.
+          </p>
+          <button class="liquid-button liquid-button-light sheen magnetic" id="openFeaturedStoryBtn">
+            View Story &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       PHASE 2: "AS SEEN IN" AUTHORITY STRIP
+       ========================================== -->
+  <section id="authority-strip-section" class="bg-ivory" style="padding:48px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="eyebrow" style="justify-content:center;margin-bottom:24px;">FEATURED IN &amp; PUBLISHED BY</div>
+      <div class="authority-strip">
+        <span class="authority-badge">VOGUE WEDDINGS</span>
+        <span class="authority-badge">WEDDINGSUTRA</span>
+        <span class="authority-badge">WEDMEGOOD</span>
+        <span class="authority-badge">500PX MASTERS</span>
+        <span class="authority-badge">LEICA EDITORIAL</span>
+        <span class="authority-badge">YOUTUBE CINEMA</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       PHASE 3: LIVE GSAP ANIMATED COUNTERS
+       ========================================== -->
+  <section id="live-counters" class="pad bg-ink scene" style="border-top:1px solid rgba(251,249,244,0.1);">
+    <div class="wrap">
+      <div class="eyebrow" style="color:var(--gold-soft);justify-content:center;margin-bottom:36px;">DARKROOM RECORD &bull; AT A GLANCE</div>
+      <div class="counters-grid">
+        <div class="counter-card">
+          <div class="counter-number" data-target="120">0</div>
+          <div class="counter-label">Weddings Captured</div>
+        </div>
+        <div class="counter-card">
+          <div class="counter-number" data-target="500">0</div>
+          <div class="counter-label">Portrait Sessions</div>
+        </div>
+        <div class="counter-card">
+          <div class="counter-number" data-target="20">0</div>
+          <div class="counter-label">Global Destinations</div>
+        </div>
+        <div class="counter-card">
+          <div class="counter-number" data-target="50">0</div>
+          <div class="counter-label">K+ Photos Delivered</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==========================================
+     SECTION CONTAINER 2: ABOUT / STATEMENT VIEW
+     ========================================== -->
+<div id="about-section" class="site-section-view" style="display:none !important;visibility:hidden;opacity:0;">
+  <!-- 3. EDITORIAL INTRODUCTION (WARM BONE THEME) -->
+  <section id="manifesto" class="pad scene bg-bone">
+    <div class="wrap">
+      <div class="eyebrow" id="manifestoEyebrow">ABOUT / STUDIO STATEMENT</div>
+      <div class="manifesto-grid">
+        <h2 class="serif manifesto-lead" id="manifestoLead" data-reveal style="font-size:clamp(40px,5.8vw,80px);line-height:1.06;margin-bottom:32px;">
+          Architectural beauty<br>in the heart of<br><em>every frame.</em>
+        </h2>
+        <div class="manifesto-body" id="manifestoBody" data-reveal>
+          <p style="font-size:18px;line-height:1.7;color:var(--ink-soft);margin-bottom:24px;">Stillhouse is an independent photography studio operating internationally across commissions, private archives, and editorial assignments. We discard artificial velocity in favor of depth, geometry, and light that feels inherited.</p>
+          <p style="font-size:15px;line-height:1.7;color:var(--stone);">Every frame is composed with intention — preserving shadow contours, spatial grain, and emotional resonance for galleries, print publications, and family collections.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. ABOUT & STUDIO SANCTUARY -->
+  <section id="about" class="pad scene bg-ivory">
+    <div class="wrap">
+      <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center;">
+        <div data-reveal>
+          <div class="eyebrow" style="margin-bottom:16px;">STUDIO &amp; ARCHIVE SANCTUARY</div>
+          <h2 class="serif" style="font-size:clamp(36px,5vw,64px);line-height:1.08;margin-bottom:24px;">
+            London, Paris &amp;<br><em>New York.</em>
+          </h2>
+          <p style="font-size:16px;line-height:1.75;color:var(--ink-soft);margin-bottom:24px;">
+            Our principal darkroom and printing sanctuary is situated in Mayfair, London, with satellite appointment suites in Paris (Le Marais) and New York (Tribeca).
+          </p>
+          <p style="font-size:14px;line-height:1.7;color:var(--stone);margin-bottom:32px;">
+            We operate with medium format silver gelatin proofing and bespoke linen archival bindings to ensure every commissioned collection endures for generations.
+          </p>
+          <a href="#contact" class="liquid-button sheen magnetic">Request Appointment &rarr;</a>
+        </div>
+        <div>
+          <div class="frame portrait tilt clip" data-reveal>
+            <div class="frame-inner">
+              <img src="./uploads/photos/krishna-reception-hero.jpg" alt="Stillhouse Studio Sanctuary" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       PHASE 4: SIGNATURE EXPERIENCE TIMELINE
+       ========================================== -->
+  <section id="timeline-section" class="pad scene bg-bone" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">PROCESS &amp; JOURNEY</div>
+          <h2 class="serif sec-title">Signature Experience Timeline</h2>
+        </div>
+      </div>
+      <div class="timeline-track">
+        <div class="timeline-card">
+          <span class="timeline-step-num">STEP 01</span>
+          <h3 class="serif" style="font-size:22px;margin-bottom:10px;">Inquiry &amp; Monologue</h3>
+          <p style="font-size:14px;color:var(--stone);line-height:1.6;">Initial vision alignment and date reservation review.</p>
+        </div>
+        <div class="timeline-card">
+          <span class="timeline-step-num">STEP 02</span>
+          <h3 class="serif" style="font-size:22px;margin-bottom:10px;">Darkroom Consultation</h3>
+          <p style="font-size:14px;color:var(--stone);line-height:1.6;">Mayfair studio session or virtual champagne appointment.</p>
+        </div>
+        <div class="timeline-card">
+          <span class="timeline-step-num">STEP 03</span>
+          <h3 class="serif" style="font-size:22px;margin-bottom:10px;">Spatial &amp; Light Analysis</h3>
+          <p style="font-size:14px;color:var(--stone);line-height:1.6;">Architecture and natural light mapping across key venues.</p>
+        </div>
+        <div class="timeline-card">
+          <span class="timeline-step-num">STEP 04</span>
+          <h3 class="serif" style="font-size:22px;margin-bottom:10px;">Celebration Day</h3>
+          <p style="font-size:14px;color:var(--stone);line-height:1.6;">Unobtrusive medium format silver gelatin capture.</p>
+        </div>
+        <div class="timeline-card">
+          <span class="timeline-step-num">STEP 05</span>
+          <h3 class="serif" style="font-size:22px;margin-bottom:10px;">Master Proofing</h3>
+          <p style="font-size:14px;color:var(--stone);line-height:1.6;">Hand-graded darkroom toning &amp; archival film selection.</p>
+        </div>
+        <div class="timeline-card">
+          <span class="timeline-step-num">STEP 06</span>
+          <h3 class="serif" style="font-size:22px;margin-bottom:10px;">Archival Delivery</h3>
+          <p style="font-size:14px;color:var(--stone);line-height:1.6;">Bespoke linen-bound monograph box set delivered to your estate.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. METHODOLOGY / PROCESS -->
+  <section id="process" class="pad scene bg-cream" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Methodology</div>
+          <h2 class="serif sec-title">Darkroom &amp; Curation</h2>
+        </div>
+      </div>
+
+      <div class="chapters">
+        <div class="chapter" data-reveal>
+          <span class="num">I.</span>
+          <h3 class="serif">Observe</h3>
+          <p>We begin by disappearing into the room &mdash; no direction, no posing, just the quiet work of paying attention.</p>
+        </div>
+        <div class="chapter" data-reveal>
+          <span class="num">II.</span>
+          <h3 class="serif">Wait</h3>
+          <p>Light chooses its own moment. Our work is patience &mdash; staying present until it arrives on its own terms.</p>
+        </div>
+        <div class="chapter" data-reveal>
+          <span class="num">III.</span>
+          <h3 class="serif">Keep</h3>
+          <p>Silver gelatin proofing and hand-bound archival albums ensure every frame endures.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       PHASE 9: AWARDS & RECOGNITION STRIP
+       ========================================== -->
+  <section id="awards-section" class="pad bg-ivory">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:40px;">
+        <div>
+          <div class="eyebrow">HONORS &amp; RECOGNITION</div>
+          <h2 class="serif sec-title">Awards &amp; Curation Accolades</h2>
+        </div>
+      </div>
+      <div class="awards-grid">
+        <div class="award-card">
+          <div class="mono" style="font-size:11px;color:var(--moss);letter-spacing:0.2em;margin-bottom:8px;">VOGUE WEDDINGS 2026</div>
+          <h4 class="serif" style="font-size:20px;margin-bottom:6px;">Best International Photographer</h4>
+          <p style="font-size:13px;color:var(--stone);">Recognized for editorial fine-art storytelling across Europe.</p>
+        </div>
+        <div class="award-card">
+          <div class="mono" style="font-size:11px;color:var(--moss);letter-spacing:0.2em;margin-bottom:8px;">LONDON DARKROOM GUILD</div>
+          <h4 class="serif" style="font-size:20px;margin-bottom:6px;">Monograph Exhibition of the Year</h4>
+          <p style="font-size:13px;color:var(--stone);">Awarded for medium format silver gelatin archival series.</p>
+        </div>
+        <div class="award-card">
+          <div class="mono" style="font-size:11px;color:var(--moss);letter-spacing:0.2em;margin-bottom:8px;">WEDMEGOOD LUXURY CHOICE</div>
+          <h4 class="serif" style="font-size:20px;margin-bottom:6px;">Top 10 Global Documentarians</h4>
+          <p style="font-size:13px;color:var(--stone);">Voted flagship destination wedding photography studio.</p>
+        </div>
+        <div class="award-card">
+          <div class="mono" style="font-size:11px;color:var(--moss);letter-spacing:0.2em;margin-bottom:8px;">LEICA MASTERS 2025</div>
+          <h4 class="serif" style="font-size:20px;margin-bottom:6px;">Golden Shutter Excellence</h4>
+          <p style="font-size:13px;color:var(--stone);">Honored for architectural geometry and natural light studies.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. CLIENT TESTIMONIALS -->
+  <section id="testimonialsSection" class="pad scene bg-ivory">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:48px;">
+        <div>
+          <div class="eyebrow">Client Reflections</div>
+          <h2 class="serif sec-title">Words &amp; Testimonials</h2>
+        </div>
+      </div>
+      <div id="testimonialsGrid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:32px;">
+        <!-- Hydrated dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. THE LAST FRAME -->
+  <section id="lastFrame" class="pad scene bg-bone" style="text-align:center;padding:100px 0;border-top:1px solid var(--line);">
+    <div class="wrap">
+      <div class="frame landscape tilt clip" style="height:55vh;min-height:360px;max-width:1100px;margin:0 auto 40px auto;" data-reveal>
+        <div class="frame-inner">
+          <img id="lastFrameImg" src="./uploads/photos/krishna-portrait-hero.jpeg" alt="The Last Frame Monograph" style="width:100%;height:100%;object-fit:cover;" />
+          <div class="fcap"><span class="t">The Last Frame &mdash; Silver Gelatin Monograph</span><span class="n mono">VOLUME I CONCLUSION</span></div>
+        </div>
+      </div>
+      <div class="mono" style="font-size:11px;color:var(--stone);letter-spacing:0.2em;margin-bottom:16px;">VOLUME I &mdash; CONCLUSION</div>
+      <h2 class="serif" style="font-size:clamp(36px,5.5vw,72px);color:var(--ink);line-height:1.1;margin-bottom:32px;">
+        Every frame, a living <em>memory.</em>
+      </h2>
+      <a href="#contact" class="liquid-button sheen magnetic">Begin Your Commission Inquiry &rarr;</a>
+    </div>
+  </section>
+</div>
+
+<!-- ==========================================
+     SECTION CONTAINER 3: WORK VIEW (9.8/10 LUXURY EDITORIAL SHOWCASE)
+     ========================================== -->
+<div id="work-section" class="site-section-view" style="display:none;visibility:hidden;opacity:0;">
+  <!-- SECTION 1: CINEMATIC WORK HERO -->
+  <div class="work-hero-banner">
+    <img src="./uploads/photos/krishna-ref-photo-007.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.28;filter:brightness(0.55) contrast(1.15);" alt="Work Hero" />
+    <div class="wrap" style="position:relative;z-index:3;max-width:880px;">
+      <div class="eyebrow" style="color:var(--gold-soft);justify-content:center;margin-bottom:18px;">CURATED MONOGRAPHS &amp; DOCUMENTARY ARCHIVES</div>
+      <h1 class="serif" style="font-size:clamp(46px, 7.5vw, 96px);line-height:1.05;color:var(--bone);margin-bottom:24px;">
+        Stories Beyond Photographs
+      </h1>
+      <p style="font-size:18px;color:rgba(243,239,230,0.88);max-width:640px;margin:0 auto;line-height:1.6;" class="serif">
+        A collection of celebrations, emotions, families, and moments preserved through timeless visual storytelling.
+      </p>
+    </div>
+  </div>
+
+  <section id="work" class="pad scene bg-bone">
+    <div class="wrap">
+      <!-- SECTION 2: FEATURED SIGNATURE STORIES -->
+      <div style="margin-bottom:80px;" data-reveal>
+        <div class="sec-head" style="margin-bottom:48px;text-align:center;">
+          <div>
+            <div class="eyebrow" style="justify-content:center;">FEATURED PROJECTS &bull; 2024/2025</div>
+            <h2 class="serif sec-title">Featured Editorial Stories</h2>
+          </div>
+        </div>
+        <div class="featured-story-grid">
+          <!-- Story 1: A Palace Wedding -->
+          <div class="featured-story-card">
+            <div class="featured-story-media"><img src="./uploads/photos/krishna-ref-photo-008.jpg" alt="A Palace Wedding" /></div>
+            <div style="padding:28px 24px;">
+              <span class="mono" style="font-size:10.5px;color:var(--moss);letter-spacing:0.2em;display:block;margin-bottom:8px;">JAIPUR &bull; 2025</span>
+              <h3 class="serif" style="font-size:24px;margin-bottom:8px;color:var(--ink);">A Palace Wedding</h3>
+              <p style="font-size:13.5px;color:var(--stone);line-height:1.6;margin-bottom:20px;">A grand royal estate romance framed by classical heritage architecture and dusk glow.</p>
+              <a href="#contact" class="liquid-button sheen magnetic" style="font-size:11px;padding:8px 18px;">View Story &rarr;</a>
+            </div>
+          </div>
+          <!-- Story 2: The Monsoon Love Story -->
+          <div class="featured-story-card">
+            <div class="featured-story-media"><img src="./uploads/photos/krishna-ref-photo-009.jpg" alt="The Monsoon Love Story" /></div>
+            <div style="padding:28px 24px;">
+              <span class="mono" style="font-size:10.5px;color:var(--moss);letter-spacing:0.2em;display:block;margin-bottom:8px;">KERALA &bull; 2025</span>
+              <h3 class="serif" style="font-size:24px;margin-bottom:8px;color:var(--ink);">The Monsoon Love Story</h3>
+              <p style="font-size:13.5px;color:var(--stone);line-height:1.6;margin-bottom:20px;">Atmospheric backwaters and lush emerald foliage framing a timeless pre-wedding session.</p>
+              <a href="#contact" class="liquid-button sheen magnetic" style="font-size:11px;padding:8px 18px;">View Story &rarr;</a>
+            </div>
+          </div>
+          <!-- Story 3: A Coastal Celebration -->
+          <div class="featured-story-card">
+            <div class="featured-story-media"><img src="./uploads/photos/krishna-ref-photo-007.jpg" alt="A Coastal Celebration" /></div>
+            <div style="padding:28px 24px;">
+              <span class="mono" style="font-size:10.5px;color:var(--moss);letter-spacing:0.2em;display:block;margin-bottom:8px;">GOA &bull; 2024</span>
+              <h3 class="serif" style="font-size:24px;margin-bottom:8px;color:var(--ink);">A Coastal Celebration</h3>
+              <p style="font-size:13.5px;color:var(--stone);line-height:1.6;margin-bottom:20px;">An intimate cliffside celebration overlooking the ocean, captured in warm golden light.</p>
+              <a href="#contact" class="liquid-button sheen magnetic" style="font-size:11px;padding:8px 18px;">View Story &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: STORY EXPERIENCE MOVIE SEQUENCE -->
+      <div style="margin:80px 0;padding:60px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);" data-reveal>
+        <div class="sec-head" style="margin-bottom:40px;text-align:center;">
+          <div>
+            <div class="eyebrow" style="justify-content:center;">THE DOCUMENTARY SEQUENCE</div>
+            <h3 class="serif" style="font-size:clamp(32px, 4.5vw, 56px);">How Every Monograph Unfolds</h3>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:20px;" class="mono">
+          <div style="padding:24px 16px;background:var(--ivory);border:1px solid var(--line);border-radius:4px;text-align:center;">
+            <span style="font-size:10px;color:var(--moss);display:block;margin-bottom:8px;">SCENE 01</span>
+            <strong style="font-size:12.5px;color:var(--ink);display:block;margin-bottom:4px;">PREPARATION</strong>
+            <p style="font-size:11.5px;color:var(--stone);margin:0;">Quiet morning moments &amp; couture details</p>
+          </div>
+          <div style="padding:24px 16px;background:var(--ivory);border:1px solid var(--line);border-radius:4px;text-align:center;">
+            <span style="font-size:10px;color:var(--moss);display:block;margin-bottom:8px;">SCENE 02</span>
+            <strong style="font-size:12.5px;color:var(--ink);display:block;margin-bottom:4px;">CEREMONY</strong>
+            <p style="font-size:11.5px;color:var(--stone);margin:0;">Sacred vows &amp; sacred rituals</p>
+          </div>
+          <div style="padding:24px 16px;background:var(--ivory);border:1px solid var(--line);border-radius:4px;text-align:center;">
+            <span style="font-size:10px;color:var(--moss);display:block;margin-bottom:8px;">SCENE 03</span>
+            <strong style="font-size:10px;color:var(--moss);display:block;margin-bottom:8px;">SCENE 03</strong>
+            <strong style="font-size:12.5px;color:var(--ink);display:block;margin-bottom:4px;">EMOTIONS</strong>
+            <p style="font-size:11.5px;color:var(--stone);margin:0;">Unfiltered family tears &amp; joy</p>
+          </div>
+          <div style="padding:24px 16px;background:var(--ivory);border:1px solid var(--line);border-radius:4px;text-align:center;">
+            <span style="font-size:10px;color:var(--moss);display:block;margin-bottom:8px;">SCENE 04</span>
+            <strong style="font-size:12.5px;color:var(--ink);display:block;margin-bottom:4px;">PORTRAITURE</strong>
+            <p style="font-size:11.5px;color:var(--stone);margin:0;">Sunset couple studies &amp; light</p>
+          </div>
+          <div style="padding:24px 16px;background:var(--ivory);border:1px solid var(--line);border-radius:4px;text-align:center;">
+            <span style="font-size:10px;color:var(--moss);display:block;margin-bottom:8px;">SCENE 05</span>
+            <strong style="font-size:12.5px;color:var(--ink);display:block;margin-bottom:4px;">RECEPTION</strong>
+            <p style="font-size:11.5px;color:var(--stone);margin:0;">Dusk speeches &amp; candlelit dance</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 4: IMMERSIVE MASONRY GALLERY -->
+      <div style="margin-bottom:80px;">
+        <div class="sec-head" style="margin-bottom:48px;">
+          <div>
+            <div class="eyebrow">MONOGRAPH ARCHIVE &bull; SELECTED FRAMES</div>
+            <h2 class="serif sec-title">Stories Built on Trust &amp; Emotion</h2>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;" id="workCategoryFilters">
+            <button class="liquid-button active" data-cat="all">All Stories</button>
+            <button class="liquid-button" data-cat="Wedding">Wedding</button>
+            <button class="liquid-button" data-cat="Ceremony">Ceremony</button>
+            <button class="liquid-button" data-cat="Portraiture">Portraiture</button>
+            <button class="liquid-button" data-cat="Editorial">Editorial</button>
+          </div>
+        </div>
+
+        <div id="workEditorialGrid" style="display:grid;grid-template-columns:repeat(12, 1fr);gap:32px;">
+          <!-- Populated dynamically with 12-column masonry grid -->
+        </div>
+      </div>
+
+      <!-- SECTION 5: CLIENT EXPERIENCE BEHIND THE IMAGES (TIMELINE) -->
+      <div style="margin:80px 0;padding:60px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ivory);" data-reveal>
+        <div class="sec-head" style="margin-bottom:48px;text-align:center;">
+          <div>
+            <div class="eyebrow" style="justify-content:center;">THE PROCESS BEHIND THE ART</div>
+            <h3 class="serif" style="font-size:clamp(32px, 4.5vw, 56px);">The Experience Behind The Images</h3>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));gap:20px;" class="mono">
+          <div style="padding:24px 16px;background:var(--bone);border:1px solid var(--line);border-radius:4px;text-align:center;">
+            <span style="font-size:10px;color:var(--moss);display:block;margin-bottom:8px;">PHASE 01</span>
+            <strong style="font-size:12px;color:var(--ink);display:block;margin-bottom:4px;">DISCOVERY CALL</strong>
+            <p style="font-size:11px;color:var(--stone);margin:0;">Vision alignment &amp; date check</p>
+          </div>
+          <div style="padding:24px 16px;background:var(--bone);border:1px solid var(--line);border-radius:4px;text-align:center;">
+            <span style="font-size:10px;color:var(--moss);display:block;margin-bottom:8px;">PHASE 02</span>
+            <strong style="font-size:12px;color:var(--ink);display:block;margin-bottom:4px;">CREATIVE PLANNING</strong>
+            <p style="font-size:11px;color:var(--stone);margin:0;">Shot list &amp; lighting design</p>
+          </div>
+          <div style="padding:24px 16px;background:var(--bone);border:1px solid var(--line);border-radius:4px;text-align:center;">
+            <span style="font-size:10px;color:var(--moss);display:block;margin-bottom:8px;">PHASE 03</span>
+            <strong style="font-size:12px;color:var(--ink);display:block;margin-bottom:4px;">PHOTOGRAPHY DAY</strong>
+            <p style="font-size:11px;color:var(--stone);margin:0;">Unobtrusive medium format capture</p>
+          </div>
+          <div style="padding:24px 16px;background:var(--bone);border:1px solid var(--line);border-radius:4px;text-align:center;">
+            <span style="font-size:10px;color:var(--moss);display:block;margin-bottom:8px;">PHASE 04</span>
+            <strong style="font-size:12px;color:var(--ink);display:block;margin-bottom:4px;">EDITING &amp; RETOUCH</strong>
+            <p style="font-size:11px;color:var(--stone);margin:0;">Bespoke darkroom proofing</p>
+          </div>
+          <div style="padding:24px 16px;background:var(--bone);border:1px solid var(--line);border-radius:4px;text-align:center;">
+            <span style="font-size:10px;color:var(--moss);display:block;margin-bottom:8px;">PHASE 05</span>
+            <strong style="font-size:12px;color:var(--ink);display:block;margin-bottom:4px;">ALBUM DESIGN</strong>
+            <p style="font-size:11px;color:var(--stone);margin:0;">Hand-bound linen layout</p>
+          </div>
+          <div style="padding:24px 16px;background:var(--bone);border:1px solid var(--line);border-radius:4px;text-align:center;">
+            <span style="font-size:10px;color:var(--moss);display:block;margin-bottom:8px;">PHASE 06</span>
+            <strong style="font-size:12px;color:var(--ink);display:block;margin-bottom:4px;">LUXURY DELIVERY</strong>
+            <p style="font-size:11px;color:var(--stone);margin:0;">Monograph box set &amp; portal</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 6: BEFORE / AFTER ARTISTRY COMPARISON -->
+      <div style="margin:80px 0;" data-reveal>
+        <div class="sec-head" style="margin-bottom:32px;">
+          <div>
+            <div class="eyebrow">PROOF OF QUALITY &bull; DARKROOM ARTISTRY</div>
+            <h3 class="serif" style="font-size:clamp(32px, 4.5vw, 56px);">From Capture To Heirloom</h3>
+          </div>
+        </div>
+        <div class="ba-container" id="workBeforeAfterSlider">
+          <img src="./uploads/photos/krishna-ref-photo-001.jpg" class="ba-img" alt="Raw Negative" />
+          <div class="ba-after" id="workBaAfterLayer">
+            <img src="./uploads/photos/krishna-ref-photo-007.jpg" alt="Stillhouse Master Edit" />
+          </div>
+          <div class="ba-handle" id="workBaHandle">
+            <div class="ba-handle-line">&hArr;</div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:14px;" class="mono">
+          <span style="font-size:11px;color:var(--stone);letter-spacing:0.18em;">&larr; ORIGINAL RAW NEGATIVE</span>
+          <span style="font-size:11px;color:var(--moss);letter-spacing:0.18em;">STILLHOUSE MASTER EDIT &rarr;</span>
+        </div>
+      </div>
+
+      <!-- SECTION 7: SOCIAL PROOF ANIMATED METRICS -->
+      <div style="padding:80px 0;background:var(--ivory);border:1px solid var(--line);border-radius:4px;margin:80px 0;" data-reveal>
+        <div class="wrap" style="text-align:center;">
+          <div class="eyebrow" style="justify-content:center;margin-bottom:16px;">STUDIO METRICS</div>
+          <h3 class="serif" style="font-size:clamp(32px, 4.5vw, 56px);margin-bottom:48px;">Proven Legacy of Excellence</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:32px;">
+            <div class="counter-card" style="background:var(--bone);padding:32px 24px;border:1px solid var(--line);border-radius:4px;">
+              <span class="counter-number serif" data-target="100" style="font-size:48px;color:var(--ink);display:block;margin-bottom:8px;">100+</span>
+              <span class="mono" style="font-size:11px;letter-spacing:0.18em;color:var(--stone);">STORIES CAPTURED</span>
+            </div>
+            <div class="counter-card" style="background:var(--bone);padding:32px 24px;border:1px solid var(--line);border-radius:4px;">
+              <span class="counter-number serif" data-target="500" style="font-size:48px;color:var(--ink);display:block;margin-bottom:8px;">500+</span>
+              <span class="mono" style="font-size:11px;letter-spacing:0.18em;">PORTRAIT SESSIONS</span>
+            </div>
+            <div class="counter-card" style="background:var(--bone);padding:32px 24px;border:1px solid var(--line);border-radius:4px;">
+              <span class="counter-number serif" data-target="15" style="font-size:48px;color:var(--ink);display:block;margin-bottom:8px;">15+</span>
+              <span class="mono" style="font-size:11px;letter-spacing:0.18em;">DESTINATIONS COVERED</span>
+            </div>
+            <div class="counter-card" style="background:var(--bone);padding:32px 24px;border:1px solid var(--line);border-radius:4px;">
+              <span class="counter-number serif" data-target="98" style="font-size:48px;color:var(--ink);display:block;margin-bottom:8px;">98%</span>
+              <span class="mono" style="font-size:11px;letter-spacing:0.18em;">CLIENT SATISFACTION</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 8: EDITORIAL TESTIMONIALS -->
+      <div style="margin:80px 0;padding:60px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ivory);" data-reveal>
+        <div class="sec-head" style="margin-bottom:40px;text-align:center;">
+          <div>
+            <div class="eyebrow" style="justify-content:center;">CLIENT REFLECTIONS &bull; REVIEWS</div>
+            <h3 class="serif" style="font-size:clamp(32px, 4.5vw, 56px);">Enduring Words from Our Clients</h3>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:24px;">
+          <div style="background:rgba(251,249,244,0.7);backdrop-filter:blur(10px);border:1px solid var(--line);padding:32px;border-radius:4px;">
+            <div style="color:var(--gold-soft);font-size:14px;margin-bottom:12px;">★★★★★</div>
+            <blockquote style="font-family:'Fraunces',serif;font-size:17px;font-style:italic;line-height:1.5;margin-bottom:16px;color:var(--ink);">
+              "Stillhouse moved like ghost quiet through our wedding. The images aren't poses — they are living memories frozen in silver gelatin."
+            </blockquote>
+            <span class="mono" style="font-size:11px;letter-spacing:0.18em;color:var(--stone);">ELEANOR &amp; ARTHUR HENDRICKS &bull; COTSWOLDS</span>
+          </div>
+          <div style="background:rgba(251,249,244,0.7);backdrop-filter:blur(10px);border:1px solid var(--line);padding:32px;border-radius:4px;">
+            <div style="color:var(--gold-soft);font-size:14px;margin-bottom:12px;">★★★★★</div>
+            <blockquote style="font-family:'Fraunces',serif;font-size:17px;font-style:italic;line-height:1.5;margin-bottom:16px;color:var(--ink);">
+              "The spatial precision and medium format shadow depth produced for our editorial campaign exceeded every publication standard."
+            </blockquote>
+            <span class="mono" style="font-size:11px;letter-spacing:0.18em;color:var(--stone);">JULIAN VANCE &bull; LONDON &amp; PARIS</span>
+          </div>
+          <div style="background:rgba(251,249,244,0.7);backdrop-filter:blur(10px);border:1px solid var(--line);padding:32px;border-radius:4px;">
+            <div style="color:var(--gold-soft);font-size:14px;margin-bottom:12px;">★★★★★</div>
+            <blockquote style="font-family:'Fraunces',serif;font-size:17px;font-style:italic;line-height:1.5;margin-bottom:16px;color:var(--ink);">
+              "Looking through our archive album feels like stepping back onto the Amalfi cliffs. The light treatment is incomparable."
+            </blockquote>
+            <span class="mono" style="font-size:11px;letter-spacing:0.18em;color:var(--stone);">CLARA &amp; THOMAS STERLING &bull; AMALFI COAST</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 9: PUBLICATIONS LOGOS SECTION -->
+      <div style="padding:40px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bone);" data-reveal>
+        <div class="wrap" style="text-align:center;">
+          <div class="eyebrow" style="justify-content:center;margin-bottom:24px;">FEATURED IN &bull; EDITORIAL PUBLICATIONS</div>
+          <div class="authority-strip">
+            <span class="authority-badge">VOGUE</span>
+            <span class="authority-badge">WEDDINGSUTRA</span>
+            <span class="authority-badge">WEDMEGOOD</span>
+            <span class="authority-badge">BETTER PHOTOGRAPHY</span>
+            <span class="authority-badge">HARPER'S BAZAAR</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 10: INTERACTIVE DESTINATION MAP SECTION -->
+      <div style="margin:80px 0;padding:60px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ivory);" data-reveal>
+        <div class="wrap">
+          <div class="sec-head" style="margin-bottom:40px;">
+            <div>
+              <div class="eyebrow">GLOBAL COMMISSIONS &bull; LOCATIONS</div>
+              <h3 class="serif" style="font-size:clamp(32px, 4.5vw, 56px);">Interactive Destination Archive</h3>
+            </div>
+          </div>
+          <div class="dest-map-grid">
+            <div class="dest-card">
+              <div class="dest-pin"><span>📍</span> GOA &bull; JAIPUR</div>
+              <h4 class="serif" style="font-size:22px;margin-bottom:8px;">Palace &amp; Coastal Monograph</h4>
+              <p style="font-size:13.5px;color:var(--stone);line-height:1.6;">Royal architecture and sun-drenched coastal celebrations.</p>
+            </div>
+            <div class="dest-card">
+              <div class="dest-pin"><span>📍</span> KERALA &bull; HYDERABAD</div>
+              <h4 class="serif" style="font-size:22px;margin-bottom:8px;">Heritage Backwater Monograph</h4>
+              <p style="font-size:13.5px;color:var(--stone);line-height:1.6;">Nizam heritage palaces and emerald backwater romance.</p>
+            </div>
+            <div class="dest-card">
+              <div class="dest-pin"><span>📍</span> BANGALORE &bull; MUMBAI</div>
+              <h4 class="serif" style="font-size:22px;margin-bottom:8px;">Urban Fine-Art Monograph</h4>
+              <p style="font-size:13.5px;color:var(--stone);line-height:1.6;">Colonial heritage estates and editorial studio portraiture.</p>
+            </div>
+            <div class="dest-card">
+              <div class="dest-pin"><span>📍</span> ITALY &bull; PARIS</div>
+              <h4 class="serif" style="font-size:22px;margin-bottom:8px;">European Estate Monograph</h4>
+              <p style="font-size:13.5px;color:var(--stone);line-height:1.6;">Amalfi cliffside sessions and French palace celebrations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 11: FINAL PREMIUM CTA -->
+  <section class="pad bg-ink scene" style="position:relative;overflow:hidden;padding:120px 0;text-align:center;border-top:1px solid rgba(251,249,244,0.1);">
+    <img src="./uploads/photos/krishna-ref-photo-001.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.25;filter:brightness(0.7) contrast(1.1);" alt="Archival Background" />
+    <div class="wrap" style="position:relative;z-index:3;max-width:800px;">
+      <div class="eyebrow" style="color:var(--gold-soft);justify-content:center;margin-bottom:20px;">COMMISSION YOUR LEGACY</div>
+      <h2 class="serif" style="font-size:clamp(40px, 6.5vw, 84px);line-height:1.05;color:var(--bone);margin-bottom:24px;">
+        Your Story Deserves To Be Remembered
+      </h2>
+      <p style="font-size:18px;color:rgba(243,239,230,0.85);margin-bottom:36px;font-style:italic;" class="serif">
+        Let us create photographs that become part of your family legacy.
+      </p>
+      <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap;">
+        <a href="#contact" class="liquid-button liquid-button-light sheen magnetic">
+          Request Proposal &rarr;
+        </a>
+        <a href="#contact" class="liquid-button sheen magnetic" style="background:var(--bone);color:var(--ink);">
+          Schedule Consultation
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
+  <!-- 5. FEATURED STORY PINNED EXHIBITION -->
+  <section class="pinned-exhibition-stage bg-ivory" id="pinnedExhibition">
+    <div class="pinned-viewport">
+      <div class="pinned-canvas wrap">
+        <div class="pinned-title-object" id="pinnedTitleObj">
+          <div class="mono" style="font-size:12px;letter-spacing:0.3em;color:var(--clay);margin-bottom:12px;">VOLUME I MONOGRAPH</div>
+          <h2 class="giant-typo-heading">25 DOWNTOWN</h2>
+          <div class="mono" style="font-size:12px;color:var(--stone);margin-top:16px;">ARCHITECTURAL &amp; FINE ART EXHIBITION</div>
+        </div>
+
+        <div class="pinned-layer-card card-pos-1" id="pinLayer1">
+          <img src="./uploads/photos/krishna-01-wedding-01.jpg" alt="Sacred Vows" />
+        </div>
+        <div class="pinned-layer-card card-pos-2" id="pinLayer2">
+          <img src="./uploads/photos/krishna-03-candid-01.jpg" alt="Sacred Ceremony" />
+        </div>
+        <div class="pinned-layer-card card-pos-3" id="pinLayer3">
+          <img src="./uploads/photos/krishna-04-portrait-01.jpeg" alt="Natural Light Portrait" />
+        </div>
+        <div class="pinned-layer-card card-pos-4" id="pinLayer4">
+          <img src="./uploads/photos/krishna-editorial-01.jpg" alt="High Desert Study" />
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==========================================
+     SECTION CONTAINER 4: SERVICES VIEW (9.5+/10 COMPLETE REBUILD)
+     ========================================== -->
+<div id="services-section" class="site-section-view" style="display:none;visibility:hidden;opacity:0;">
+  <!-- SERVICES HERO BANNER -->
+  <div style="background:var(--ink);color:var(--bone);padding:clamp(90px, 14vh, 160px) 0 80px 0;text-align:center;position:relative;overflow:hidden;border-bottom:1px solid rgba(251,249,244,0.1);">
+    <img src="./uploads/photos/krishna-ref-photo-008.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.28;filter:brightness(0.55) contrast(1.15);" alt="Services Hero" />
+    <div class="wrap" style="position:relative;z-index:3;max-width:860px;">
+      <div class="eyebrow" style="color:var(--gold-soft);justify-content:center;margin-bottom:18px;">LUXURY COMMISSIONS &amp; EDITORIAL ARCHIVES</div>
+      <h1 class="serif" style="font-size:clamp(46px, 7.5vw, 96px);line-height:1.05;color:var(--bone);margin-bottom:24px;">
+        Preserving Your Sacred Celebrations as Living Historical Archives
+      </h1>
+      <p style="font-size:18px;color:rgba(243,239,230,0.85);max-width:640px;margin:0 auto;line-height:1.6;" class="serif">
+        Built around waiting for the unscripted moment that refuses to end — captured on medium format film and silver gelatin master proofs.
+      </p>
+    </div>
+  </div>
+
+  <!-- THE STILLHOUSE EXPERIENCE (EDITORIAL STORYTELLING BLOCK DIRECTLY AFTER HERO) -->
+  <div class="stillhouse-exp-section wrap" data-reveal style="margin-top:60px;">
+    <div class="frame portrait tilt clip" style="height:62vh;min-height:420px;border-radius:4px;">
+      <div class="frame-inner">
+        <img src="./uploads/photos/krishna-ref-photo-001.jpg" alt="The Stillhouse Experience" style="width:100%;height:100%;object-fit:cover;" />
+      </div>
+    </div>
+    <div>
+      <span class="mono" style="font-size:11px;letter-spacing:0.3em;color:var(--moss);text-transform:uppercase;display:block;margin-bottom:16px;">THE STILLHOUSE PHILOSOPHY</span>
+      <h2 class="serif" style="font-size:clamp(36px, 5.5vw, 68px);line-height:1.08;color:var(--ink);margin-bottom:24px;">
+        Every commission begins long before the camera is lifted.
+      </h2>
+      <p style="font-size:16.5px;color:var(--stone);line-height:1.75;margin-bottom:20px;">
+        We study your story. We understand your sacred family traditions. We design a bespoke visual narrative tailored to your legacy.
+      </p>
+      <p style="font-size:16.5px;color:var(--ink);line-height:1.75;margin-bottom:32px;font-style:italic;" class="serif">
+        "The result is not photography. It is a living historical archive."
+      </p>
+      <a href="#contact" class="liquid-button sheen magnetic">Commission Your Experience &rarr;</a>
+    </div>
+  </div>
+
+  <section id="services" class="pad scene bg-cream">
+    <div class="wrap">
+      <!-- SECTION 2: EDITORIAL CHAPTER MONOGRAPHS (CHAPTERS 01 TO 08) -->
+      <div style="margin:80px 0;">
+        <div class="sec-head" style="margin-bottom:60px;text-align:center;">
+          <div>
+            <div class="eyebrow" style="justify-content:center;">OUR EDITORIAL CHAPTERS</div>
+            <h2 class="serif sec-title">Eight Chapters of Living Memory</h2>
+          </div>
+        </div>
+
+        <!-- CHAPTER 01: WEDDINGS -->
+        <div class="chapter-monograph-section" data-reveal id="chapter-weddings">
+          <div class="chapter-media-box">
+            <img src="./uploads/photos/krishna-01-wedding-01.jpg" alt="Chapter 01 — Wedding Stories" />
+          </div>
+          <div class="chapter-content-box">
+            <span class="chapter-tag">CHAPTER 01 &bull; WEDDINGS</span>
+            <h3 class="serif" style="font-size:clamp(32px, 4.5vw, 56px);line-height:1.08;margin-bottom:20px;color:var(--ink);">
+              The Laughter Before the Vows
+            </h3>
+            <p style="font-size:16px;color:var(--stone);line-height:1.7;margin-bottom:24px;">
+              The laughter before the vows. The silence before the ceremony. The tears your parents tried to hide. We preserve the unscripted moments that disappear first.
+            </p>
+            <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+              <a href="#contact" class="liquid-button sheen magnetic">Explore Wedding Monograph &rarr;</a>
+              <span class="mono" style="font-size:11px;color:var(--moss);letter-spacing:0.16em;">3-DAY COVERAGE &bull; ARCHIVAL BOOK</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHAPTER 02: PRE-WEDDINGS -->
+        <div class="chapter-monograph-section" data-reveal id="chapter-prewedding">
+          <div class="chapter-media-box">
+            <img src="./uploads/photos/krishna-ref-photo-008.jpg" alt="Chapter 02 — Pre-Wedding Stories" />
+          </div>
+          <div class="chapter-content-box">
+            <span class="chapter-tag">CHAPTER 02 &bull; PRE-WEDDINGS</span>
+            <h3 class="serif" style="font-size:clamp(32px, 4.5vw, 56px);line-height:1.08;margin-bottom:20px;color:var(--ink);">
+              Cinematic Romances Before the Celebration
+            </h3>
+            <p style="font-size:16px;color:var(--stone);line-height:1.7;margin-bottom:24px;">
+              Romantic editorial sessions designed to tell your unfiltered story before the celebration begins — captured along sea cliffs, private villas, and historic estates.
+            </p>
+            <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+              <a href="#contact" class="liquid-button sheen magnetic">View Pre-Wedding Gallery &rarr;</a>
+              <span class="mono" style="font-size:11px;color:var(--moss);letter-spacing:0.16em;">DESTINATION SESSIONS &bull; FILM PORTAL</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHAPTER 03: ENGAGEMENTS -->
+        <div class="chapter-monograph-section" data-reveal id="chapter-engagements">
+          <div class="chapter-media-box">
+            <img src="./uploads/photos/krishna-ref-photo-007.jpg" alt="Chapter 03 — Engagement Moments" />
+          </div>
+          <div class="chapter-content-box">
+            <span class="chapter-tag">CHAPTER 03 &bull; ENGAGEMENTS</span>
+            <h3 class="serif" style="font-size:clamp(32px, 4.5vw, 56px);line-height:1.08;margin-bottom:20px;color:var(--ink);">
+              Beautiful Beginnings &amp; Unspoken Chemistry
+            </h3>
+            <p style="font-size:16px;color:var(--stone);line-height:1.7;margin-bottom:24px;">
+              The quiet anticipation, ring ceremonies, and celebratory moments of two families uniting — documented with authenticity, connection, and effortless style.
+            </p>
+            <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+              <a href="#contact" class="liquid-button sheen magnetic">See Engagement Stories &rarr;</a>
+              <span class="mono" style="font-size:11px;color:var(--moss);letter-spacing:0.16em;">RING CEREMONY &bull; COUTURE PROOFS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHAPTER 04: PORTRAITS -->
+        <div class="chapter-monograph-section" data-reveal id="chapter-portraits">
+          <div class="chapter-media-box">
+            <img src="./uploads/photos/krishna-04-portrait-01.jpeg" alt="Chapter 04 — Fine Art Portraiture" />
+          </div>
+          <div class="chapter-content-box">
+            <span class="chapter-tag">CHAPTER 04 &bull; FINE ART PORTRAITURE</span>
+            <h3 class="serif" style="font-size:clamp(32px, 4.5vw, 56px);line-height:1.08;margin-bottom:20px;color:var(--ink);">
+              Refined Character &amp; Fashion-Inspired Studies
+            </h3>
+            <p style="font-size:16px;color:var(--stone);line-height:1.7;margin-bottom:24px;">
+              Refined portrait experiences revealing true confidence, inner elegance, and character. Styled with studio precision and editorial publication standards.
+            </p>
+            <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+              <a href="#contact" class="liquid-button sheen magnetic">View Portrait Monograph &rarr;</a>
+              <span class="mono" style="font-size:11px;color:var(--moss);letter-spacing:0.16em;">STUDIO LIGHTING &bull; PRINT PROOFS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHAPTER 05: NEWBORN BABY -->
+        <div class="chapter-monograph-section" data-reveal id="chapter-newborn">
+          <div class="chapter-media-box">
+            <img src="./uploads/photos/krishna-ref-photo-003.jpg" alt="Chapter 05 — Newborn Baby Archive" />
+          </div>
+          <div class="chapter-content-box">
+            <span class="chapter-tag">CHAPTER 05 &bull; NEWBORN ARCHIVE</span>
+            <h3 class="serif" style="font-size:clamp(32px, 4.5vw, 56px);line-height:1.08;margin-bottom:20px;color:var(--ink);">
+              Gentle Memories of Early Childhood
+            </h3>
+            <p style="font-size:16px;color:var(--stone);line-height:1.7;margin-bottom:24px;">
+              Gentle, minimal, and warm storytelling preserving the earliest days of your growing family. Quiet home sessions captured without harsh studio flashes.
+            </p>
+            <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+              <a href="#contact" class="liquid-button sheen magnetic">See Baby Stories &rarr;</a>
+              <span class="mono" style="font-size:11px;color:var(--moss);letter-spacing:0.16em;">NATURAL LIGHT &bull; SILK BOX</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHAPTER 06: MATERNITY -->
+        <div class="chapter-monograph-section" data-reveal id="chapter-maternity">
+          <div class="chapter-media-box">
+            <img src="./uploads/photos/krishna-ref-photo-002.jpg" alt="Chapter 06 — Maternity Monograph" />
+          </div>
+          <div class="chapter-content-box">
+            <span class="chapter-tag">CHAPTER 06 &bull; MATERNITY</span>
+            <h3 class="serif" style="font-size:clamp(32px, 4.5vw, 56px);line-height:1.08;margin-bottom:20px;color:var(--ink);">
+              The Sacred Grace &amp; Strength of Motherhood
+            </h3>
+            <p style="font-size:16px;color:var(--stone);line-height:1.7;margin-bottom:24px;">
+              Elegant motherhood portraits celebrating anticipation, beauty, and emotional connection. Fine-art wardrobe styling and atmospheric natural light.
+            </p>
+            <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+              <a href="#contact" class="liquid-button sheen magnetic">View Maternity Collection &rarr;</a>
+              <span class="mono" style="font-size:11px;color:var(--moss);letter-spacing:0.16em;">WARDROBE STYLING &bull; ART PRINTS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHAPTER 07: PRE BIRTHDAY -->
+        <div class="chapter-monograph-section" data-reveal id="chapter-birthday">
+          <div class="chapter-media-box">
+            <img src="./uploads/photos/krishna-ref-photo-005.jpg" alt="Chapter 07 — Pre Birthday Milestones" />
+          </div>
+          <div class="chapter-content-box">
+            <span class="chapter-tag">CHAPTER 07 &bull; MILESTONES</span>
+            <h3 class="serif" style="font-size:clamp(32px, 4.5vw, 56px);line-height:1.08;margin-bottom:20px;color:var(--ink);">
+              Childhood Wonder &amp; Pure Joy
+            </h3>
+            <p style="font-size:16px;color:var(--stone);line-height:1.7;margin-bottom:24px;">
+              Playful milestone sessions capturing pure laughter, curiosity, and growing family wonder — preserving the innocence that passes far too quickly.
+            </p>
+            <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+              <a href="#contact" class="liquid-button sheen magnetic">See Birthday Stories &rarr;</a>
+              <span class="mono" style="font-size:11px;color:var(--moss);letter-spacing:0.16em;">FAMILY PORTFOLIO &bull; HIGH RES</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHAPTER 08: SAREE CEREMONY -->
+        <div class="chapter-monograph-section" data-reveal id="chapter-saree">
+          <div class="chapter-media-box">
+            <img src="./uploads/photos/krishna-reception-hero.jpg" alt="Chapter 08 — Saree & Heritage Ceremonies" />
+          </div>
+          <div class="chapter-content-box">
+            <span class="chapter-tag">CHAPTER 08 &bull; HERITAGE &amp; CULTURE</span>
+            <h3 class="serif" style="font-size:clamp(32px, 4.5vw, 56px);line-height:1.08;margin-bottom:20px;color:var(--ink);">
+              Sacred Traditions &amp; Cultural Elegance
+            </h3>
+            <p style="font-size:16px;color:var(--stone);line-height:1.7;margin-bottom:24px;">
+              Traditional rituals, heirlooms, and family ceremonies documented with deep cultural respect, rich medium format color, and historical dignity.
+            </p>
+            <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+              <a href="#contact" class="liquid-button sheen magnetic">View Ceremony Monograph &rarr;</a>
+              <span class="mono" style="font-size:11px;color:var(--moss);letter-spacing:0.16em;">HERITAGE ARCHIVE &bull; LINEN ALBUM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LUXURY DELIVERABLES SHOWCASE -->
+      <div style="margin:80px 0;padding:80px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ivory);" data-reveal>
+        <div class="wrap">
+          <div class="sec-head" style="margin-bottom:48px;text-align:center;">
+            <div>
+              <div class="eyebrow" style="justify-content:center;">ARCHIVAL PHYSICAL MEDIA</div>
+              <h3 class="serif" style="font-size:clamp(32px, 4.5vw, 56px);">Luxury Deliverables &amp; Master Proofs</h3>
+            </div>
+          </div>
+          <div class="deliverables-grid">
+            <div class="deliverable-card">
+              <div class="deliverable-icon">📖</div>
+              <h4 class="serif" style="font-size:22px;margin-bottom:10px;color:var(--ink);">Fine Art Archival Albums</h4>
+              <p style="font-size:14px;color:var(--stone);line-height:1.6;">Hand-bound in Japanese silk or European linen, printed on 100% cotton rag paper.</p>
+            </div>
+            <div class="deliverable-card">
+              <div class="deliverable-icon">🎞️</div>
+              <h4 class="serif" style="font-size:22px;margin-bottom:10px;color:var(--ink);">Silver Gelatin Master Proofs</h4>
+              <p style="font-size:14px;color:var(--stone);line-height:1.6;">Darkroom-crafted silver gelatin master prints designed to endure across centuries.</p>
+            </div>
+            <div class="deliverable-card">
+              <div class="deliverable-icon">🖼️</div>
+              <h4 class="serif" style="font-size:22px;margin-bottom:10px;color:var(--ink);">Museum-Grade Framing</h4>
+              <p style="font-size:14px;color:var(--stone);line-height:1.6;">Custom architectural frames with 99% UV-protective museum clarity glass.</p>
+            </div>
+            <div class="deliverable-card">
+              <div class="deliverable-icon">📦</div>
+              <h4 class="serif" style="font-size:22px;margin-bottom:10px;color:var(--ink);">Handcrafted USB Box Sets</h4>
+              <p style="font-size:14px;color:var(--stone);line-height:1.6;">Bespoke wooden archive presentation box containing master digital files.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WHY CHOOSE STILLHOUSE (DEDICATED VALUE PROPOSITION) -->
+      <div style="padding:80px 0;background:var(--ivory);border:1px solid var(--line);border-radius:4px;margin:80px 0;" data-reveal>
+        <div class="wrap" style="text-align:center;">
+          <div class="eyebrow" style="justify-content:center;margin-bottom:16px;">THE STILLHOUSE STANDARD</div>
+          <h2 class="serif" style="font-size:clamp(32px, 4.5vw, 56px);margin-bottom:48px;">Why Families Trust Stillhouse</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:24px;" class="mono">
+            <div style="padding:28px 20px;background:var(--bone);border:1px solid var(--line);border-radius:4px;text-align:center;">
+              <div style="color:var(--moss);font-size:24px;margin-bottom:10px;">✓</div>
+              <strong style="font-size:12px;letter-spacing:0.16em;color:var(--ink);display:block;margin-bottom:6px;">EDITORIAL STORYTELLING</strong>
+              <p style="font-size:12px;color:var(--stone);line-height:1.5;">Cinematic framing inspired by classic monograph publication standards.</p>
+            </div>
+            <div style="padding:28px 20px;background:var(--bone);border:1px solid var(--line);border-radius:4px;text-align:center;">
+              <div style="color:var(--moss);font-size:24px;margin-bottom:10px;">✓</div>
+              <strong style="font-size:12px;letter-spacing:0.16em;color:var(--ink);display:block;margin-bottom:6px;">NATURAL EMOTIONS</strong>
+              <p style="font-size:12px;color:var(--stone);line-height:1.5;">Unobtrusive documentary capture without stiff artificial poses.</p>
+            </div>
+            <div style="padding:28px 20px;background:var(--bone);border:1px solid var(--line);border-radius:4px;text-align:center;">
+              <div style="color:var(--moss);font-size:24px;margin-bottom:10px;">✓</div>
+              <strong style="font-size:12px;letter-spacing:0.16em;color:var(--ink);display:block;margin-bottom:6px;">LUXURY RETOUCHING</strong>
+              <p style="font-size:12px;color:var(--stone);line-height:1.5;">Bespoke darkroom color grading preserving authentic skin tones.</p>
+            </div>
+            <div style="padding:28px 20px;background:var(--bone);border:1px solid var(--line);border-radius:4px;text-align:center;">
+              <div style="color:var(--moss);font-size:24px;margin-bottom:10px;">✓</div>
+              <strong style="font-size:12px;letter-spacing:0.16em;color:var(--ink);display:block;margin-bottom:6px;">PERSONALIZED EXPERIENCE</strong>
+              <p style="font-size:12px;color:var(--stone);line-height:1.5;">Tailored timeline planning and individual darkroom consultation.</p>
+            </div>
+            <div style="padding:28px 20px;background:var(--bone);border:1px solid var(--line);border-radius:4px;text-align:center;">
+              <div style="color:var(--moss);font-size:24px;margin-bottom:10px;">✓</div>
+              <strong style="font-size:12px;letter-spacing:0.16em;color:var(--ink);display:block;margin-bottom:6px;">DESTINATION COVERAGE</strong>
+              <p style="font-size:12px;color:var(--stone);line-height:1.5;">Global travel readiness for estate weddings and European sessions.</p>
+            </div>
+            <div style="padding:28px 20px;background:var(--bone);border:1px solid var(--line);border-radius:4px;text-align:center;">
+              <div style="color:var(--moss);font-size:24px;margin-bottom:10px;">✓</div>
+              <strong style="font-size:12px;letter-spacing:0.16em;color:var(--ink);display:block;margin-bottom:6px;">PREMIUM DELIVERY</strong>
+              <p style="font-size:12px;color:var(--stone);line-height:1.5;">Hand-bound linen archival books &amp; private 4K digital portals.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLIENT JOURNEY TIMELINE -->
+      <div style="margin:80px 0;padding:60px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);" data-reveal>
+        <div class="sec-head" style="margin-bottom:48px;text-align:center;">
+          <div>
+            <div class="eyebrow" style="justify-content:center;">THE CLIENT JOURNEY</div>
+            <h3 class="serif" style="font-size:clamp(32px, 4.5vw, 56px);">Six Steps to Your Monograph Archive</h3>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));gap:20px;position:relative;" class="mono">
+          <div style="padding:24px 16px;background:var(--ivory);border:1px solid var(--line);border-radius:4px;text-align:center;">
+            <span style="font-size:10px;color:var(--moss);display:block;margin-bottom:8px;">STEP 01</span>
+            <strong style="font-size:13px;color:var(--ink);display:block;margin-bottom:4px;">INQUIRY</strong>
+            <p style="font-size:11.5px;color:var(--stone);margin:0;">Initial consultation &amp; date verification</p>
+          </div>
+          <div style="padding:24px 16px;background:var(--ivory);border:1px solid var(--line);border-radius:4px;text-align:center;">
+            <span style="font-size:10px;color:var(--moss);display:block;margin-bottom:8px;">STEP 02</span>
+            <strong style="font-size:13px;color:var(--ink);display:block;margin-bottom:4px;">CONSULTATION</strong>
+            <p style="font-size:11.5px;color:var(--stone);margin:0;">Aesthetic curation &amp; vision review</p>
+          </div>
+          <div style="padding:24px 16px;background:var(--ivory);border:1px solid var(--line);border-radius:4px;text-align:center;">
+            <span style="font-size:10px;color:var(--moss);display:block;margin-bottom:8px;">STEP 03</span>
+            <strong style="font-size:13px;color:var(--ink);display:block;margin-bottom:4px;">PLANNING</strong>
+            <p style="font-size:11.5px;color:var(--stone);margin:0;">Location scouting &amp; timeline design</p>
+          </div>
+          <div style="padding:24px 16px;background:var(--ivory);border:1px solid var(--line);border-radius:4px;text-align:center;">
+            <span style="font-size:10px;color:var(--moss);display:block;margin-bottom:8px;">STEP 04</span>
+            <strong style="font-size:13px;color:var(--ink);display:block;margin-bottom:4px;">PHOTOGRAPHY</strong>
+            <p style="font-size:11.5px;color:var(--stone);margin:0;">Multi-day documentary capture</p>
+          </div>
+          <div style="padding:24px 16px;background:var(--ivory);border:1px solid var(--line);border-radius:4px;text-align:center;">
+            <span style="font-size:10px;color:var(--moss);display:block;margin-bottom:8px;">STEP 05</span>
+            <strong style="font-size:13px;color:var(--ink);display:block;margin-bottom:4px;">DARKROOM PROCESSING</strong>
+            <p style="font-size:11.5px;color:var(--stone);margin:0;">Master proofing &amp; color grading</p>
+          </div>
+          <div style="padding:24px 16px;background:var(--ivory);border:1px solid var(--line);border-radius:4px;text-align:center;">
+            <span style="font-size:10px;color:var(--moss);display:block;margin-bottom:8px;">STEP 06</span>
+            <strong style="font-size:13px;color:var(--ink);display:block;margin-bottom:4px;">DELIVERY</strong>
+            <p style="font-size:11.5px;color:var(--stone);margin:0;">Linen box set &amp; digital portal</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEFORE / AFTER DARKROOM PROCESS -->
+      <div style="margin-top:80px;padding-top:60px;border-top:1px solid var(--line);">
+        <div class="sec-head" style="margin-bottom:32px;">
+          <div>
+            <div class="eyebrow">ARTISTIC VALUE &bull; DARKROOM PROCESS</div>
+            <h3 class="serif" style="font-size: clamp(32px, 4.5vw, 56px);">Raw Film vs Silver Gelatin Master Proof</h3>
+          </div>
+        </div>
+        <div class="ba-container" id="beforeAfterSlider">
+          <img src="./uploads/photos/krishna-ref-photo-001.jpg" class="ba-img" alt="Raw Film Scan" />
+          <div class="ba-after" id="baAfterLayer">
+            <img src="./uploads/photos/krishna-ref-photo-007.jpg" alt="Darkroom Master Proofed" />
+          </div>
+          <div class="ba-handle" id="baHandle">
+            <div class="ba-handle-line">&hArr;</div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:14px;" class="mono">
+          <span style="font-size:11px;color:var(--stone);letter-spacing:0.18em;">&larr; RAW SILVER NEGATIVE</span>
+          <span style="font-size:11px;color:var(--moss);letter-spacing:0.18em;">DARKROOM GRADED MASTER PROOF &rarr;</span>
+        </div>
+      </div>
+
+      <!-- CLIENT REFLECTIONS & TESTIMONIALS SLIDER -->
+      <div style="margin:80px 0;padding:60px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ivory);" data-reveal>
+        <div class="sec-head" style="margin-bottom:40px;text-align:center;">
+          <div>
+            <div class="eyebrow" style="justify-content:center;">CLIENT TESTIMONIALS &bull; REFLECTIONS</div>
+            <h3 class="serif" style="font-size:clamp(32px, 4.5vw, 56px);">Enduring Words from Our Clients</h3>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:24px;">
+          <div style="background:rgba(251,249,244,0.7);backdrop-filter:blur(10px);border:1px solid var(--line);padding:32px;border-radius:4px;">
+            <div style="color:var(--gold-soft);font-size:14px;margin-bottom:12px;">★★★★★</div>
+            <blockquote style="font-family:'Fraunces',serif;font-size:17px;font-style:italic;line-height:1.5;margin-bottom:16px;color:var(--ink);">
+              "Stillhouse moved like ghost quiet through our wedding. The images aren't poses — they are living memories frozen in silver gelatin."
+            </blockquote>
+            <span class="mono" style="font-size:11px;letter-spacing:0.18em;color:var(--stone);">ELEANOR &amp; ARTHUR HENDRICKS &bull; COTSWOLDS</span>
+          </div>
+          <div style="background:rgba(251,249,244,0.7);backdrop-filter:blur(10px);border:1px solid var(--line);padding:32px;border-radius:4px;">
+            <div style="color:var(--gold-soft);font-size:14px;margin-bottom:12px;">★★★★★</div>
+            <blockquote style="font-family:'Fraunces',serif;font-size:17px;font-style:italic;line-height:1.5;margin-bottom:16px;color:var(--ink);">
+              "The spatial precision and medium format shadow depth produced for our editorial campaign exceeded every publication standard."
+            </blockquote>
+            <span class="mono" style="font-size:11px;letter-spacing:0.18em;color:var(--stone);">JULIAN VANCE &bull; LONDON &amp; PARIS</span>
+          </div>
+          <div style="background:rgba(251,249,244,0.7);backdrop-filter:blur(10px);border:1px solid var(--line);padding:32px;border-radius:4px;">
+            <div style="color:var(--gold-soft);font-size:14px;margin-bottom:12px;">★★★★★</div>
+            <blockquote style="font-family:'Fraunces',serif;font-size:17px;font-style:italic;line-height:1.5;margin-bottom:16px;color:var(--ink);">
+              "Looking through our archive album feels like stepping back onto the Amalfi cliffs. The light treatment is incomparable."
+            </blockquote>
+            <span class="mono" style="font-size:11px;letter-spacing:0.18em;color:var(--stone);">CLARA &amp; THOMAS STERLING &bull; AMALFI COAST</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ ACCORDION SECTION -->
+      <div style="margin:80px 0;padding:60px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);" data-reveal>
+        <div class="sec-head" style="margin-bottom:40px;text-align:center;">
+          <div>
+            <div class="eyebrow" style="justify-content:center;">COMMISSION INQUIRIES &bull; FAQ</div>
+            <h3 class="serif" style="font-size:clamp(32px, 4.5vw, 56px);">Frequently Asked Questions</h3>
+          </div>
+        </div>
+        <div style="max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:16px;">
+          <div style="background:var(--ivory);border:1px solid var(--line);border-radius:4px;padding:24px;">
+            <h4 class="serif" style="font-size:20px;margin-bottom:8px;color:var(--ink);">How far in advance should we reserve our booking date?</h4>
+            <p style="font-size:14.5px;color:var(--stone);line-height:1.6;">We recommend booking 6 to 12 months in advance for weddings and 2 to 3 months for editorial portraiture, as we strictly limit annual commissions.</p>
+          </div>
+          <div style="background:var(--ivory);border:1px solid var(--line);border-radius:4px;padding:24px;">
+            <h4 class="serif" style="font-size:20px;margin-bottom:8px;color:var(--ink);">Do you travel internationally for destination sessions?</h4>
+            <p style="font-size:14.5px;color:var(--stone);line-height:1.6;">Yes, over 60% of our commissions take place globally including Italy, France, Japan, the UK, and destination resorts worldwide.</p>
+          </div>
+          <div style="background:var(--ivory);border:1px solid var(--line);border-radius:4px;padding:24px;">
+            <h4 class="serif" style="font-size:20px;margin-bottom:8px;color:var(--ink);">What album and physical print options do you offer?</h4>
+            <p style="font-size:14.5px;color:var(--stone);line-height:1.6;">Every monograph includes hand-bound Japanese silk or European linen books, accompanied by silver gelatin museum-grade master proofs.</p>
+          </div>
+          <div style="background:var(--ivory);border:1px solid var(--line);border-radius:4px;padding:24px;">
+            <h4 class="serif" style="font-size:20px;margin-bottom:8px;color:var(--ink);">What is the turnaround time for gallery delivery?</h4>
+            <p style="font-size:14.5px;color:var(--stone);line-height:1.6;">Highlight master proofs are delivered within 10 days of your shoot date. Full high-resolution galleries and archival books are delivered within 6 to 8 weeks.</p>
+          </div>
+          <div style="background:var(--ivory);border:1px solid var(--line);border-radius:4px;padding:24px;">
+            <h4 class="serif" style="font-size:20px;margin-bottom:8px;color:var(--ink);">Can we customize our service package?</h4>
+            <p style="font-size:14.5px;color:var(--stone);line-height:1.6;">Absolutely. Every commission is custom-tailored to suit your schedule, multi-day itinerary, and specific archival deliverables.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FINAL SERVICES CTA SECTION -->
+      <div style="position:relative;background:var(--ink);color:var(--bone);padding:120px 40px;border-radius:6px;text-align:center;margin-top:80px;overflow:hidden;border:1px solid rgba(251,249,244,0.15);" data-reveal>
+        <img src="./uploads/photos/krishna-ref-photo-008.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.28;filter:brightness(0.55) contrast(1.15);" alt="Final CTA Hero" />
+        <div style="position:relative;z-index:3;max-width:760px;margin:0 auto;">
+          <div class="mono" style="font-size:11px;letter-spacing:0.28em;color:var(--gold-soft);margin-bottom:18px;text-transform:uppercase;">COMMISSION YOUR FAMILY LEGACY</div>
+          <h2 class="serif" style="font-size:clamp(42px, 6.5vw, 84px);line-height:1.05;margin-bottom:24px;color:var(--bone);">
+            The flowers will fade. The music will stop. The guests will leave. The memories should remain.
+          </h2>
+          <p style="font-size:17.5px;color:rgba(243,239,230,0.85);max-width:600px;margin:0 auto 40px auto;line-height:1.6;" class="serif">
+            Let your story outlive the moment with a bespoke Stillhouse monograph archive.
+          </p>
+          <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+            <a href="#contact" class="liquid-button liquid-button-light sheen magnetic">Request Proposal &rarr;</a>
+            <a href="#contact" class="liquid-button sheen magnetic" style="background:var(--bone);color:var(--ink);">Schedule Consultation</a>
+            <a href="#contact" class="liquid-button sheen magnetic" style="background:transparent;border:1px solid var(--gold-soft);color:var(--gold-soft);">View 2026/2027 Availability</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==========================================
+     SECTION CONTAINER 5: PROJECTS VIEW
+     ========================================== -->
+<div id="projects-section" class="site-section-view" style="display:none;visibility:hidden;opacity:0;">
+  <section id="projects" class="pad scene bg-ivory">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:60px;">
+        <div>
+          <div class="eyebrow">Archive Stories</div>
+          <h2 class="serif sec-title">Editorial Monograms</h2>
+        </div>
+      </div>
+
+      <div id="projectsGrid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(340px, 1fr));gap:40px;">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==========================================
+     SECTION CONTAINER 6: FILMS VIEW (LUXURY CINEMA EXPERIENCE)
+     ========================================== -->
+<div id="films-section" class="site-section-view" style="display:none;visibility:hidden;opacity:0;">
+  <!-- CINEMA HERO -->
+  <div style="background:var(--ink);color:var(--bone);padding:clamp(90px, 14vh, 160px) 0 80px 0;text-align:center;position:relative;overflow:hidden;border-bottom:1px solid rgba(251,249,244,0.1);">
+    <img src="./uploads/photos/krishna-ref-photo-007.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.3;filter:brightness(0.5) contrast(1.2);" alt="Films Hero" />
+    <div class="wrap" style="position:relative;z-index:3;max-width:880px;">
+      <div class="eyebrow" style="color:var(--gold-soft);justify-content:center;margin-bottom:18px;">CINEMATIC MOTION ARCHIVE</div>
+      <h1 class="serif" style="font-size:clamp(46px, 7.5vw, 96px);line-height:1.05;color:var(--bone);margin-bottom:24px;">
+        Living Motion &amp; Documentary Soundscapes
+      </h1>
+      <p style="font-size:18px;color:rgba(243,239,230,0.85);max-width:640px;margin:0 auto;line-height:1.6;" class="serif">
+        Shot on 16mm &amp; medium format motion cameras. We preserve the laughter, vows, and ambient music of your sacred day.
+      </p>
+    </div>
+  </div>
+
+  <section id="films" class="pad scene bg-cream" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:48px;">
+        <div>
+          <div class="eyebrow">CINEMATIC TRAILERS &amp; DOCUMENTARIES</div>
+          <h2 class="serif sec-title">Feature Films &amp; Teasers</h2>
+        </div>
+      </div>
+
+      <div id="filmsGrid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(340px, 1fr));gap:40px;">
+        <!-- Video posters -->
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==========================================
+     SECTION CONTAINER 7: ARCHIVE VIEW
+     ========================================== -->
+<div id="archive-section" class="site-section-view" style="display:none;visibility:hidden;opacity:0;">
+  <section id="archive" class="pad scene bg-bone" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:48px;">
+        <div>
+          <div class="eyebrow">The Visual Archive</div>
+          <h2 class="serif sec-title">Frames That Remain</h2>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;" id="archiveCategoryFilters">
+          <button class="liquid-button active" data-cat="all">All Archive</button>
+          <button class="liquid-button" data-cat="Wedding">Wedding</button>
+          <button class="liquid-button" data-cat="Ceremony">Ceremony</button>
+          <button class="liquid-button" data-cat="Portraiture">Portraiture</button>
+          <button class="liquid-button" data-cat="Editorial">Editorial</button>
+        </div>
+      </div>
+
+      <div id="archiveEditorialGrid" style="display:grid;grid-template-columns:repeat(12, 1fr);gap:32px;">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==========================================
+     SECTION CONTAINER: ABOUT VIEW (STUDIO STORY & PHILOSOPHY)
+     ========================================== -->
+<div id="about-section" class="site-section-view" style="display:none;visibility:hidden;opacity:0;">
+  <section id="about" class="pad scene bg-bone" style="border-top:1px solid var(--line);">
+    <div class="wrap">
+      <!-- ABOUT HERO -->
+      <div style="text-align:center;max-width:860px;margin:0 auto 80px auto;">
+        <div class="eyebrow" style="justify-content:center;margin-bottom:18px;">THE STILLHOUSE STORY &bull; PHILOSOPHY</div>
+        <h1 class="serif" style="font-size:clamp(44px, 7vw, 88px);line-height:1.05;margin-bottom:24px;">
+          Preserving Stories As Living Historical Archives
+        </h1>
+        <p style="font-size:18px;color:var(--stone);line-height:1.75;" class="serif">
+          Founded on the principle that moments should outlive generations. We combine fine-art medium format aesthetics with quiet, unobtrusive storytelling.
+        </p>
+      </div>
+
+      <!-- FOUNDER & CRAFT GRID -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:60px;align-items:center;margin-bottom:100px;">
+        <div class="frame portrait clip" style="height:60vh;min-height:420px;border-radius:4px;">
+          <img src="./uploads/photos/krishna-ref-photo-001.jpg" alt="Master Darkroom Craftsmanship" style="width:100%;height:100%;object-fit:cover;" />
+        </div>
+        <div>
+          <span class="mono" style="font-size:11px;letter-spacing:0.25em;color:var(--moss);text-transform:uppercase;display:block;margin-bottom:14px;">BEHIND THE CAMERA</span>
+          <h2 class="serif" style="font-size:clamp(32px, 4.5vw, 56px);line-height:1.1;margin-bottom:20px;color:var(--ink);">
+            "We do not capture poses. We preserve human connection."
+          </h2>
+          <p style="font-size:16px;color:var(--stone);line-height:1.7;margin-bottom:20px;">
+            Every wedding, portrait, and celebration is an unrepeatable chapter of a family's legacy. Our team approaches each commission with quiet reverence, allowing genuine emotion to unfold naturally without direction or artificial poses.
+          </p>
+          <p style="font-size:16px;color:var(--stone);line-height:1.7;margin-bottom:32px;">
+            From coastal villas in Positano to royal palaces in Jaipur, our work is defined by bespoke silver gelatin tones, luminous natural light, and hand-bound Japanese silk archival monographs.
+          </p>
+          <a href="#contact" class="liquid-button sheen magnetic">Commission Your Story &rarr;</a>
+        </div>
+      </div>
+
+      <!-- THREE CORE VALUES -->
+      <div style="padding:80px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:100px;">
+        <div class="sec-head" style="margin-bottom:48px;text-align:center;">
+          <div>
+            <div class="eyebrow" style="justify-content:center;">OUR THREE PILLARS</div>
+            <h3 class="serif" style="font-size:clamp(32px, 4.5vw, 56px);">The Stillhouse Standard</h3>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:32px;">
+          <div style="padding:32px;background:var(--ivory);border:1px solid var(--line);border-radius:4px;">
+            <span class="mono" style="font-size:11px;color:var(--moss);letter-spacing:0.2em;display:block;margin-bottom:12px;">PILLAR 01</span>
+            <h4 class="serif" style="font-size:22px;margin-bottom:12px;color:var(--ink);">Unobtrusive Presence</h4>
+            <p style="font-size:14.5px;color:var(--stone);line-height:1.6;">We move quietly like guests, allowing sacred tears and laughter to happen naturally.</p>
+          </div>
+          <div style="padding:32px;background:var(--ivory);border:1px solid var(--line);border-radius:4px;">
+            <span class="mono" style="font-size:11px;color:var(--moss);letter-spacing:0.2em;display:block;margin-bottom:12px;">PILLAR 02</span>
+            <h4 class="serif" style="font-size:22px;margin-bottom:12px;color:var(--ink);">Timeless Darkroom Tones</h4>
+            <p style="font-size:14.5px;color:var(--stone);line-height:1.6;">Bespoke color grading designed to resist trendy filters and endure for centuries.</p>
+          </div>
+          <div style="padding:32px;background:var(--ivory);border:1px solid var(--line);border-radius:4px;">
+            <span class="mono" style="font-size:11px;color:var(--moss);letter-spacing:0.2em;display:block;margin-bottom:12px;">PILLAR 03</span>
+            <h4 class="serif" style="font-size:22px;margin-bottom:12px;color:var(--ink);">Limited Commissions</h4>
+            <p style="font-size:14.5px;color:var(--stone);line-height:1.6;">Strict limit of 20 commissions per year to ensure extreme darkroom attention to detail.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==========================================
+     SECTION CONTAINER 8: CONTACT VIEW (PRIVATE CONCIERGE EXPERIENCE)
+     ========================================== -->
+<div id="contact-section" class="site-section-view" style="display:none;visibility:hidden;opacity:0;">
+  <section id="contact" class="pad scene bg-ink" style="border-top:1px solid rgba(251,249,244,0.12);color:var(--bone);position:relative;overflow:hidden;">
+    <img src="./uploads/photos/krishna-ref-photo-008.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.2;filter:brightness(0.5) contrast(1.2);" alt="Concierge Background" />
+    <div class="wrap" style="max-width:960px;position:relative;z-index:3;">
+      <div style="text-align:center;margin-bottom:48px;">
+        <div class="eyebrow" style="justify-content:center;margin-bottom:16px;color:var(--gold-soft);">INVITATION ONLY &bull; 2026/2027 COMMISSIONS</div>
+        <h2 class="serif" style="font-size:clamp(40px,6.5vw,80px);line-height:1.05;margin-bottom:24px;color:var(--bone);">
+          Commission Your Family <em>Legacy</em>
+        </h2>
+        <p style="font-size:17px;color:rgba(243,239,230,0.8);max-width:540px;margin:0 auto;line-height:1.6;" class="serif">
+          We strictly limit annual commissions to 20 stories to guarantee master darkroom attention to detail.
+        </p>
+      </div>
+
+      <form id="publicContactForm" class="contact-concierge-card">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+          <div class="form-group">
+            <label class="form-label" for="cName" style="color:var(--gold-soft);">Your Name *</label>
+            <input type="text" id="cName" class="form-input" style="background:rgba(251,249,244,0.08);border-color:rgba(251,249,244,0.2);color:var(--bone);" placeholder="Eleanor & Arthur" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cEmail" style="color:var(--gold-soft);">Email Address *</label>
+            <input type="email" id="cEmail" class="form-input" style="background:rgba(251,249,244,0.08);border-color:rgba(251,249,244,0.2);color:var(--bone);" placeholder="eleanor@estate.com" required />
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+          <div class="form-group">
+            <label class="form-label" for="cService">Service Required</label>
+            <select id="cService" class="form-select">
+              <option value="Wedding & Commission Monograms">Wedding & Commission Monograms</option>
+              <option value="Pre-Wedding & Couple Portraits">Pre-Wedding & Couple Portraits</option>
+              <option value="Editorial & Architectural Studies">Editorial & Architectural Studies</option>
+              <option value="Fine Art Darkroom Archival Prints">Fine Art Darkroom Archival Prints</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cLocation">Event Location / Venue</label>
+            <input type="text" id="cLocation" class="form-input" placeholder="Cotswolds, UK" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cMessage">Inquiry &amp; Details *</label>
+          <textarea id="cMessage" class="form-textarea" rows="4" placeholder="Tell us about your celebration, date, vision, and timeline..." required></textarea>
+        </div>
+
+        <button type="submit" class="liquid-button sheen magnetic" style="width:100%;justify-content:center;padding:16px;margin-top:12px;">
+          Submit Commission Inquiry &rarr;
+        </button>
+
+        <div id="contactSuccessMsg" class="mono" style="display:none;margin-top:16px;text-align:center;color:var(--moss-bright);font-size:12px;">
+          ✓ Thank you. Your inquiry has been logged in our studio pipeline. We will reach out within 24 hours.
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       PHASE 8: FLOATING INSTAGRAM WALL
+       ========================================== -->
+  <section id="instagram-wall" class="pad bg-ink scene" style="border-top:1px solid rgba(251,249,244,0.1);">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:36px;text-align:center;">
+        <div>
+          <div class="eyebrow" style="color:var(--gold-soft);justify-content:center;">SOCIAL PROOF &bull; @STILLHOUSE.STUDIO</div>
+          <h3 class="serif" style="font-size:clamp(32px, 4.5vw, 56px);color:var(--bone);">Live Darkroom Journal</h3>
+        </div>
+      </div>
+      <div class="insta-grid">
+        <div class="insta-card"><img src="./uploads/photos/krishna-ref-photo-001.jpg" alt="Instagram Post 1" /></div>
+        <div class="insta-card"><img src="./uploads/photos/krishna-ref-photo-002.jpg" alt="Instagram Post 2" /></div>
+        <div class="insta-card"><img src="./uploads/photos/krishna-ref-photo-003.jpg" alt="Instagram Post 3" /></div>
+        <div class="insta-card"><img src="./uploads/photos/krishna-ref-photo-004.jpg" alt="Instagram Post 4" /></div>
+        <div class="insta-card"><img src="./uploads/photos/krishna-ref-photo-005.jpg" alt="Instagram Post 5" /></div>
+        <div class="insta-card"><img src="./uploads/photos/krishna-ref-photo-006.jpg" alt="Instagram Post 6" /></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- STUDIO MONOLOGUE QUOTE ABOVE FOOTER -->
+<div class="footer-monologue-quote" style="padding:100px 0;text-align:center;background:var(--bone);border-top:1px solid var(--line);">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;margin-bottom:18px;">STUDIO PHILOSOPHY</div>
+    <blockquote class="serif" style="font-size:clamp(32px, 5vw, 64px);line-height:1.1;margin-bottom:24px;">"Light is not captured.<br>It is remembered."</blockquote>
+    <cite class="mono" style="font-size:12px;letter-spacing:0.2em;color:var(--stone);">&mdash; STILLHOUSE DARKROOM MONOGRAPH, MAYFAIR</cite>
+  </div>
+</div>
+
+<!-- 15. FOOTER (WARM BONE THEME) -->
+<footer id="footer" class="bg-bone">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="brand">Stillhouse<small>STUDIO</small></div>
+      <p class="footer-copy">Independent photography studio dedicated to fine art, editorial, and wedding documentary.</p>
+    </div>
+    <div>
+      <div class="footer-nav-title mono">Navigation</div>
+      <div class="footer-links">
+        <a href="#work">Work Archive</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#films">Films</a>
+        <a href="#archive">Visual Archive</a>
+        <a href="#about">Studio</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-nav-title mono">Studio Access</div>
+      <div class="footer-links">
+        <a href="./admin-login" class="studio-auth-btn">Studio Login</a>
+        <a href="/galleries/the-hendricks-private-archive">Client Private Archive</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom mono">
+    <span>&copy; 2026 Stillhouse Studio. All Rights Reserved.</span>
+    <span>London &mdash; Paris &mdash; New York</span>
+  </div>
+</footer>
+
+<!-- FEATURED STORY VOGUE EDITORIAL MODAL -->
+<div class="editorial-modal-overlay" id="featuredStoryModal">
+  <button class="editorial-modal-close" id="closeFeaturedStoryBtn">&times; CLOSE STORY</button>
+  <div class="wrap" style="padding-top:100px;padding-bottom:120px;max-width:1100px;">
+    <div style="text-align:center;margin-bottom:60px;">
+      <div class="eyebrow" style="color:var(--gold-soft);justify-content:center;margin-bottom:16px;">VOGUE EDITORIAL STORY &bull; 18 CURATED FRAMES</div>
+      <h2 class="serif" style="font-size:clamp(40px,6vw,84px);line-height:1.05;color:var(--bone);margin-bottom:20px;">
+        Eleanor &amp; Arthur &mdash; <em>Villa d'Este Monograph</em>
+      </h2>
+      <p style="font-size:16px;color:rgba(243,239,230,0.8);max-width:640px;margin:0 auto;" class="mono">
+        LAKE COMO, ITALY &bull; MEDIUM FORMAT SILVER GELATIN PROOFS
+      </p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(12, 1fr);gap:32px;" id="featuredStoryGalleryGrid">
+      <div style="grid-column:span 12;" class="frame landscape"><img src="./uploads/photos/krishna-ref-photo-001.jpg" alt="Villa d'Este Arrival" /></div>
+      <div style="grid-column:span 6;" class="frame portrait"><img src="./uploads/photos/krishna-ref-photo-002.jpg" alt="Bridal Preparation" /></div>
+      <div style="grid-column:span 6;" class="frame portrait"><img src="./uploads/photos/krishna-ref-photo-003.jpg" alt="Ceremony Sanctuary" /></div>
+      <div style="grid-column:span 12;" class="frame landscape"><img src="./uploads/photos/krishna-ref-photo-004.jpg" alt="Lake Como Dusk Voyage" /></div>
+      <div style="grid-column:span 4;" class="frame portrait"><img src="./uploads/photos/krishna-ref-photo-005.jpg" alt="Champagne Toast" /></div>
+      <div style="grid-column:span 4;" class="frame portrait"><img src="./uploads/photos/krishna-ref-photo-006.jpg" alt="First Dance" /></div>
+      <div style="grid-column:span 4;" class="frame portrait"><img src="./uploads/photos/krishna-ref-photo-007.jpg" alt="Archival Portrait" /></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="./js/stillhouse.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Services — Stillhouse Luxury Photography Studio</title>
+<meta name="description" content="An independent photography studio operating internationally across commissions, private archives, and editorial assignments." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bodoni+Moda:ital,opsz,wght@0,6..96,300;0,6..96,500;1,6..96,300&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,380;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@400;600&family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/stillhouse.css" />
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="aurora-bg"></div>
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"><span id="curLabel">View</span></div>
+
+<!-- 1. CAMERA APERTURE LOADER -->
+<div id="loader">
+  <div class="aperture-ring" id="loaderAperture">
+    <i class="aperture-blade"></i><i class="aperture-blade"></i><i class="aperture-blade"></i>
+    <i class="aperture-blade"></i><i class="aperture-blade"></i><i class="aperture-blade"></i>
+  </div>
+  <div class="lw" id="loaderWord">Stillhouse</div>
+  <div class="lline"><i id="loaderBar"></i></div>
+  <div class="lcount"><span id="loaderPct">0</span>% &mdash; APERTURE 1:1.4</div>
+</div>
+<script>
+  // FAILSAFE 1.2s AUTO-DISMISS: Ensures loader NEVER blocks website rendering under any circumstances
+  setTimeout(function(){
+    var l = document.getElementById('loader');
+    if(l && l.style.display !== 'none'){
+      l.style.opacity = '0';
+      l.style.pointerEvents = 'none';
+      setTimeout(function(){ l.style.display = 'none'; }, 400);
+    }
+  }, 1200);
+</script>
+
+<!-- FIXED EDITORIAL HEADER WITH UNIFIED LIQUID GLASS CTAS -->
+<header id="nav">
+  <a href="index.html" class="brand">Stillhouse<small>STUDIO</small></a>
+  <nav class="links">
+    <a href="work.html">Work</a>
+    <a href="services.html">Services</a>
+    <a href="projects.html">Projects</a>
+    <a href="films.html">Films</a>
+    <a href="archive.html">Archive</a>
+    <a href="about.html">Studio</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <a href="./admin-login" class="liquid-button liquid-button-dark sheen magnetic studio-auth-btn">Studio Login</a>
+    <a href="contact.html" class="liquid-button sheen magnetic">Enquire</a>
+    <button class="mobile-nav-toggle" id="mobileNavToggle">Menu</button>
+  </div>
+</header>
+
+<!-- Mobile Navigation Menu Overlay -->
+<div class="mobile-menu-overlay" id="mobileMenuOverlay">
+  <a href="index.html">Home</a>
+  <a href="work.html">Selected Work</a>
+  <a href="services.html">Services</a>
+  <a href="projects.html">Editorial Projects</a>
+  <a href="films.html">Films Archive</a>
+  <a href="archive.html">Visual Archive</a>
+  <a href="about.html">About Studio</a>
+  <a href="contact.html">Contact Us</a>
+</div>
+
+<main class="wrap" style="padding-top:120px;">
+
+</main>
+
+<!-- STUDIO MONOLOGUE QUOTE ABOVE FOOTER -->
+<div class="footer-monologue-quote" style="padding:100px 0;text-align:center;background:var(--bone);border-top:1px solid var(--line);">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;margin-bottom:18px;">STUDIO PHILOSOPHY</div>
+    <blockquote class="serif" style="font-size:clamp(32px, 5vw, 64px);line-height:1.1;margin-bottom:24px;">"Light is not captured.<br>It is remembered."</blockquote>
+    <cite class="mono" style="font-size:12px;letter-spacing:0.2em;color:var(--stone);">&mdash; STILLHOUSE DARKROOM MONOGRAPH, MAYFAIR</cite>
+  </div>
+</div>
+
+<!-- 15. FOOTER (WARM BONE THEME) -->
+<footer id="footer" class="bg-bone">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="brand">Stillhouse<small>STUDIO</small></div>
+      <p class="footer-copy">Independent photography studio dedicated to fine art, editorial, and wedding documentary.</p>
+    </div>
+    <div>
+      <div class="footer-nav-title mono">Navigation</div>
+      <div class="footer-links">
+        <a href="#work">Work Archive</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#films">Films</a>
+        <a href="#archive">Visual Archive</a>
+        <a href="#about">Studio</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-nav-title mono">Studio Access</div>
+      <div class="footer-links">
+        <a href="./admin-login" class="studio-auth-btn">Studio Login</a>
+        <a href="/galleries/the-hendricks-private-archive">Client Private Archive</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom mono">
+    <span>&copy; 2026 Stillhouse Studio. All Rights Reserved.</span>
+    <span>London &mdash; Paris &mdash; New York</span>
+  </div>
+</footer>
+
+<!-- FEATURED STORY VOGUE EDITORIAL MODAL -->
+<div class="editorial-modal-overlay" id="featuredStoryModal">
+  <button class="editorial-modal-close" id="closeFeaturedStoryBtn">&times; CLOSE STORY</button>
+  <div class="wrap" style="padding-top:100px;padding-bottom:120px;max-width:1100px;">
+    <div style="text-align:center;margin-bottom:60px;">
+      <div class="eyebrow" style="color:var(--gold-soft);justify-content:center;margin-bottom:16px;">VOGUE EDITORIAL STORY &bull; 18 CURATED FRAMES</div>
+      <h2 class="serif" style="font-size:clamp(40px,6vw,84px);line-height:1.05;color:var(--bone);margin-bottom:20px;">
+        Eleanor &amp; Arthur &mdash; <em>Villa d'Este Monograph</em>
+      </h2>
+      <p style="font-size:16px;color:rgba(243,239,230,0.8);max-width:640px;margin:0 auto;" class="mono">
+        LAKE COMO, ITALY &bull; MEDIUM FORMAT SILVER GELATIN PROOFS
+      </p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(12, 1fr);gap:32px;" id="featuredStoryGalleryGrid">
+      <div style="grid-column:span 12;" class="frame landscape"><img src="./uploads/photos/krishna-ref-photo-001.jpg" alt="Villa d'Este Arrival" /></div>
+      <div style="grid-column:span 6;" class="frame portrait"><img src="./uploads/photos/krishna-ref-photo-002.jpg" alt="Bridal Preparation" /></div>
+      <div style="grid-column:span 6;" class="frame portrait"><img src="./uploads/photos/krishna-ref-photo-003.jpg" alt="Ceremony Sanctuary" /></div>
+      <div style="grid-column:span 12;" class="frame landscape"><img src="./uploads/photos/krishna-ref-photo-004.jpg" alt="Lake Como Dusk Voyage" /></div>
+      <div style="grid-column:span 4;" class="frame portrait"><img src="./uploads/photos/krishna-ref-photo-005.jpg" alt="Champagne Toast" /></div>
+      <div style="grid-column:span 4;" class="frame portrait"><img src="./uploads/photos/krishna-ref-photo-006.jpg" alt="First Dance" /></div>
+      <div style="grid-column:span 4;" class="frame portrait"><img src="./uploads/photos/krishna-ref-photo-007.jpg" alt="Archival Portrait" /></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="./js/stillhouse.js"></script>
+</body>
+</html>

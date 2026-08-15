@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Selected Work — Stillhouse Studio</title>
+<meta name="description" content="A curated portfolio of fine art, editorial, architectural and wedding photography." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,380;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/stillhouse.css" />
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"><span id="curLabel">View</span></div>
+
+<!-- NAV -->
+<header id="nav" class="scrolled">
+  <a href="/" class="brand">Stillhouse<small>WORK</small></a>
+  <nav class="links">
+    <a href="/work" style="color:var(--ink);font-weight:500;">Work</a>
+    <a href="/services">Services</a>
+    <a href="/projects">Projects</a>
+    <a href="/films">Films</a>
+    <a href="/about">Studio</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <a href="/admin/login" class="nav-cta sheen magnetic studio-auth-btn" style="border-color:var(--stone-light);color:var(--stone);">Studio Login</a>
+    <a href="/contact" class="nav-cta sheen magnetic">Enquire</a>
+    <button class="mobile-nav-toggle" id="mobileNavToggle">Menu</button>
+  </div>
+</header>
+
+<!-- Mobile Navigation Menu Overlay -->
+<div class="mobile-menu-overlay" id="mobileMenuOverlay">
+  <a href="/">Home</a>
+  <a href="/work">Selected Work</a>
+  <a href="/services">Services</a>
+  <a href="/projects">Editorial Projects</a>
+  <a href="/films">Films</a>
+  <a href="/about">The Studio</a>
+  <a href="/contact">Enquire</a>
+  <a href="/admin/login" class="studio-auth-btn" style="font-size:18px;color:var(--stone);margin-top:20px;">Studio Login</a>
+</div>
+
+<!-- WORK HERO -->
+<section class="pad" style="padding-top:160px;padding-bottom:60px;">
+  <div class="wrap">
+    <div class="eyebrow" style="margin-bottom:20px;">Curated Portfolio</div>
+    <h1 class="serif" style="font-size:clamp(44px,7vw,100px);line-height:1;margin-bottom:32px;">
+      Selected <em>photographs.</em>
+    </h1>
+    <p style="max-width:540px;font-size:16px;line-height:1.6;color:var(--stone);">
+      An index of published works across fine art, architecture, wedding documentary, and editorial portraiture.
+    </p>
+
+    <!-- CATEGORY FILTER TABS -->
+    <div class="filter-tabs" id="filterTabs">
+      <button class="filter-btn active" data-category="All">All Works</button>
+      <button class="filter-btn" data-category="Architecture">Architecture</button>
+      <button class="filter-btn" data-category="Editorial">Editorial</button>
+      <button class="filter-btn" data-category="Wedding">Wedding</button>
+      <button class="filter-btn" data-category="Portraiture">Portraiture</button>
+    </div>
+  </div>
+</section>
+
+<!-- WORK GRID -->
+<section class="pad" style="padding-top:0;">
+  <div class="wrap">
+    <div class="work-grid" id="workPageGrid">
+      <!-- Hydrated dynamically from API -->
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX MODAL -->
+<div class="lightbox-modal" id="lightboxModal">
+  <button class="lightbox-close" id="lightboxClose">&times;</button>
+  <button class="lightbox-nav lightbox-prev" id="lightboxPrev">&#8592;</button>
+  <button class="lightbox-nav lightbox-next" id="lightboxNext">&#8594;</button>
+  <div class="lightbox-content">
+    <img id="lightboxImg" src="" alt="Full view" />
+    <div class="lightbox-caption">
+      <div id="lightboxTitle" class="serif" style="font-size:24px;color:var(--ivory);"></div>
+      <div id="lightboxMeta" class="mono" style="font-size:12px;color:var(--stone-light);margin-top:6px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="brand">Stillhouse<small>STUDIO</small></div>
+      <p class="footer-copy">Independent photography studio dedicated to fine art, editorial, and wedding documentary.</p>
+    </div>
+    <div>
+      <div class="footer-nav-title mono">Navigation</div>
+      <div class="footer-links">
+        <a href="/work">Work Archive</a>
+        <a href="/services">Services &amp; Pricing</a>
+        <a href="/projects">Editorial Stories</a>
+        <a href="/films">Motion Showcase</a>
+        <a href="/about">About Studio</a>
+        <a href="/contact">Booking Contact</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-nav-title mono">Studio Access</div>
+      <div class="footer-links">
+        <a href="/admin/login" class="studio-auth-btn">Studio Login</a>
+        <a href="/contact">Client Portal</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom mono">
+    <span>&copy; 2026 Stillhouse Studio. All Rights Reserved.</span>
+    <span>London &mdash; Paris &mdash; New York</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="/js/stillhouse.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function(){
+    let allPhotos = [];
+
+    function renderPhotos(category){
+      const grid = document.getElementById('workPageGrid');
+      const filtered = category === 'All' ? allPhotos : allPhotos.filter(p => p.category === category);
+      
+      if(filtered.length === 0){
+        grid.innerHTML = '<div style="grid-column:span 12;padding:60px 0;text-align:center;color:var(--stone);" class="mono">No published photographs found in this category.</div>';
+        return;
+      }
+
+      const templates = ['portrait', 'landscape', 'editorial', 'editorial', 'editorial', 'cinematic'];
+      const spans = [6, 6, 4, 4, 4, 12];
+
+      grid.innerHTML = filtered.map((photo, index) => {
+        const template = photo.template || templates[index % templates.length] || 'portrait';
+        const span = spans[index % spans.length] || 6;
+        return `
+          <div class="frame ${template} tilt clip" data-reveal style="grid-column: span ${span};" data-index="${index}">
+            <div class="frame-inner" style="cursor:pointer;">
+              <img src="${photo.file_path}" alt="${photo.alt_text || photo.title}" loading="lazy" />
+              <div class="cap">
+                <span class="title">${photo.title}</span>
+                <span class="meta mono">0${index + 1} / ${(photo.category || 'Editorial').toUpperCase()}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Add click handlers for darkroom lightbox
+      document.querySelectorAll('#workPageGrid .frame').forEach(frame => {
+        frame.addEventListener('click', function(){
+          const idx = parseInt(this.dataset.index);
+          if(window.stillhouseEngine && window.stillhouseEngine.lightbox){
+            window.stillhouseEngine.lightbox.open(filtered, idx);
+          }
+        });
+      });
+
+      if(window.stillhouseEngine && window.stillhouseEngine.reinit){
+        window.stillhouseEngine.reinit();
+      }
+    }
+
+    // Fetch public photos
+    fetch('/api/photos')
+      .then(res => res.json())
+      .then(data => {
+        allPhotos = data || [];
+        renderPhotos('All');
+      }).catch(e => console.error(e));
+
+    // Setup Category Tab Filter Buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', function(){
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        renderPhotos(this.dataset.category);
+      });
+    });
+  });
+</script>
+</body>
+</html>

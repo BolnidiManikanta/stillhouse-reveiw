@@ -1,0 +1,9 @@
+/admin/login      /admin-login.html       200
+/admin/dashboard  /admin-dashboard.html   200
+/admin            /admin-login.html       200
+/api/photos       /api/photos.json        200
+/api/services     /api/services.json      200
+/api/projects     /api/projects.json      200
+/api/videos       /api/videos.json        200
+/api/testimonials /api/testimonials.json  200
+/*                /index.html             200

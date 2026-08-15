@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Client Archive Gate — Stillhouse Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,380;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/stillhouse.css" />
+<style>
+  .auth-gate-box {
+    max-width: 480px;
+    margin: 80px auto;
+    padding: 40px;
+    background: var(--ivory);
+    border: 1px solid var(--line);
+    text-align: center;
+    border-radius: 4px;
+  }
+  .archive-content { display: none; }
+  .archive-content.unlocked { display: block; }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"><span id="curLabel">View</span></div>
+
+<!-- NAV -->
+<header id="nav">
+  <a href="/" class="brand">Stillhouse<small>STUDIO</small></a>
+  <nav class="links">
+    <a href="/work">Work</a>
+    <a href="/services">Services</a>
+    <a href="/projects">Projects</a>
+    <a href="/films">Films</a>
+    <a href="/about">Studio</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <a href="/galleries" class="nav-cta sheen magnetic">← Archives</a>
+  </div>
+</header>
+
+<!-- 1. PASSWORD AUTHENTICATION GATE SCREEN -->
+<div id="authGate" class="pad" style="padding-top:140px;">
+  <div class="auth-gate-box">
+    <span class="mono" style="font-size:11px;color:var(--clay);letter-spacing:0.2em;">PROTECTED CLIENT ARCHIVE</span>
+    <h1 class="serif" style="font-size:28px;margin:12px 0 16px;" id="gateTitle">Client Gallery Access</h1>
+    <p style="font-size:14px;color:var(--stone);margin-bottom:24px;">Please enter your private collection password to unlock high-resolution photography plates.</p>
+    
+    <form id="gateForm">
+      <div class="form-group" style="text-align:left;margin-bottom:20px;">
+        <label class="form-label">Gallery Password</label>
+        <input type="password" id="gatePassword" class="form-input" placeholder="Enter password" required />
+      </div>
+      <div id="gateError" class="mono" style="color:#e77;font-size:12px;display:none;margin-bottom:16px;"></div>
+      <button type="submit" class="cta-pill sheen magnetic" style="width:100%;">Unlock Collection →</button>
+    </form>
+  </div>
+</div>
+
+<!-- 2. UNLOCKED CLIENT ARCHIVE CONTENT -->
+<main id="archiveMain" class="archive-content">
+  <section class="pad scene" style="padding-top:120px;padding-bottom:40px;">
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--line);padding-bottom:32px;">
+      <div>
+        <span class="mono" style="font-size:11px;color:var(--moss-bright);letter-spacing:0.2em;">PRIVATE ARCHIVE UNLOCKED</span>
+        <h1 class="serif" style="font-size:clamp(32px,5vw,64px);margin:8px 0 12px;" id="unlockedTitle">Client Gallery</h1>
+        <div class="mono" style="font-size:12px;color:var(--stone);" id="unlockedClient">Client Archive</div>
+      </div>
+      <div id="downloadActionBox" style="display:none;">
+        <button id="openPinModalBtn" class="cta-pill sheen magnetic">Download Full Collection (PIN) ↓</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHIVE PHOTOGRAPHY GRID -->
+  <section class="pad scene" style="padding-top:0;">
+    <div class="wrap">
+      <div id="unlockedGrid" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));gap:24px;">
+        <!-- Loaded dynamically -->
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- DOWNLOAD PIN MODAL -->
+<div class="modal-overlay" id="pinModal">
+  <div class="modal-card">
+    <h3 class="serif" style="font-size:24px;margin-bottom:16px;">Enter Download PIN</h3>
+    <p style="font-size:14px;color:var(--stone);margin-bottom:20px;">Enter your 4-digit Download PIN provided in your Stillhouse client delivery email.</p>
+    <form id="pinForm">
+      <div class="form-group">
+        <label class="form-label">4-Digit Download PIN</label>
+        <input type="text" id="pinInput" class="form-input" maxlength="6" placeholder="8921" required />
+      </div>
+      <div id="pinError" class="mono" style="color:#e77;font-size:12px;display:none;margin-bottom:12px;"></div>
+      <div style="display:flex;justify-content:flex-end;gap:12px;margin-top:20px;">
+        <button type="button" id="closePinModalBtn" class="nav-cta">Cancel</button>
+        <button type="submit" class="cta-pill sheen magnetic">Verify &amp; Download Archive →</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="brand">Stillhouse<small>STUDIO</small></div>
+      <p class="footer-copy">Independent photography studio dedicated to fine art, editorial, and wedding documentary.</p>
+    </div>
+    <div>
+      <div class="footer-nav-title mono">Navigation</div>
+      <div class="footer-links">
+        <a href="/work">Work Archive</a>
+        <a href="/services">Services &amp; Pricing</a>
+        <a href="/projects">Editorial Stories</a>
+        <a href="/films">Motion Showcase</a>
+        <a href="/about">About Studio</a>
+        <a href="/contact">Booking Contact</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-nav-title mono">Studio Access</div>
+      <div class="footer-links">
+        <a href="/admin/login" class="studio-auth-btn">Studio Login</a>
+        <a href="/contact">Client Portal</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom mono">
+    <span>&copy; 2026 Stillhouse Studio. All Rights Reserved.</span>
+    <span>London &mdash; Paris &mdash; New York</span>
+  </div>
+</footer>
+
+<script src="/js/stillhouse.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function(){
+    const slug = window.location.pathname.split('/').pop();
+    const gateForm = document.getElementById('gateForm');
+    const gateError = document.getElementById('gateError');
+    const gateTitle = document.getElementById('gateTitle');
+
+    if(gateTitle) gateTitle.textContent = `Access Archive (${slug.replace(/-/g, ' ').toUpperCase()})`;
+
+    if(gateForm){
+      gateForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        const pwd = document.getElementById('gatePassword').value;
+        gateError.style.display = 'none';
+
+        fetch(`/api/galleries/${slug}/auth`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: pwd })
+        })
+        .then(res => {
+          if(!res.ok) throw new Error('Incorrect password');
+          return res.json();
+        })
+        .then(data => {
+          if(data.success){
+            unlockGallery(data.gallery);
+          }
+        })
+        .catch(err => {
+          gateError.textContent = 'Incorrect collection password. Please try again.';
+          gateError.style.display = 'block';
+        });
+      });
+    }
+
+    function unlockGallery(gallery){
+      document.getElementById('authGate').style.display = 'none';
+      const main = document.getElementById('archiveMain');
+      main.classList.add('unlocked');
+
+      document.getElementById('unlockedTitle').textContent = gallery.title;
+      document.getElementById('unlockedClient').textContent = gallery.client_name || 'Client Archive';
+
+      if(gallery.download_enabled){
+        document.getElementById('downloadActionBox').style.display = 'block';
+      }
+
+      const grid = document.getElementById('unlockedGrid');
+      grid.innerHTML = (gallery.photos || []).map((p, idx) => `
+        <div class="frame portrait tilt clip">
+          <div class="frame-inner" style="height:380px;">
+            <img src="${p.file_path}" alt="${p.title}" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+            <div class="cap"><span class="title">${p.title || ('Plate #' + (idx+1))}</span><span class="meta mono">HIGH-RES</span></div>
+          </div>
+        </div>
+      `).join('');
+
+      if(window.stillhouseEngine && window.stillhouseEngine.reinit){
+        window.stillhouseEngine.reinit();
+      }
+    }
+
+    // Download PIN verification modal
+    const openPinBtn = document.getElementById('openPinModalBtn');
+    const closePinBtn = document.getElementById('closePinModalBtn');
+    const pinModal = document.getElementById('pinModal');
+    const pinForm = document.getElementById('pinForm');
+    const pinError = document.getElementById('pinError');
+
+    if(openPinBtn) openPinBtn.addEventListener('click', () => pinModal.classList.add('active'));
+    if(closePinBtn) closePinBtn.addEventListener('click', () => pinModal.classList.remove('active'));
+
+    if(pinForm){
+      pinForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        const pin = document.getElementById('pinInput').value;
+        pinError.style.display = 'none';
+
+        fetch(`/api/galleries/${slug}/download`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pin: pin })
+        })
+        .then(res => {
+          if(!res.ok) throw new Error('Invalid PIN');
+          return res.json();
+        })
+        .then(data => {
+          if(data.success){
+            alert('PIN Verified! Starting high-resolution download package...');
+            pinModal.classList.remove('active');
+            window.open(data.download_url, '_blank');
+          }
+        })
+        .catch(err => {
+          pinError.textContent = 'Invalid Download PIN. Please check your delivery email.';
+          pinError.style.display = 'block';
+        });
+      });
+    }
+  });
+</script>
+</body>
+</html>

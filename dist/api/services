@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "title": "Wedding & Commission Monograms",
+    "slug": "wedding-monograms",
+    "short_description": "Complete multi-day documentary coverage of wedding ceremonies, private celebrations, and historic estate gatherings.",
+    "description": "We document weddings as living historical archives — capturing unspoken glances, architectural surroundings, and natural light transitions without artificial staging or intrusive flash gear.",
+    "cover_photo": "/uploads/photos/krishna-01-wedding-01.jpg",
+    "published": 1,
+    "sort_order": 1,
+    "created_at": "2026-08-12 07:18:55",
+    "updated_at": "2026-08-12 07:18:55"
+  },
+  {
+    "id": 2,
+    "title": "Pre-Wedding & Couple Portraits",
+    "slug": "pre-wedding-portraits",
+    "short_description": "Intimate location portraiture sessions crafted around natural movement and architectural scenery.",
+    "description": "Sensory portraiture sessions held in private estates, high desert landscapes, or European historic centers prior to the wedding day.",
+    "cover_photo": "/uploads/photos/krishna-02-wedding-02.jpg",
+    "published": 1,
+    "sort_order": 2,
+    "created_at": "2026-08-12 07:18:55",
+    "updated_at": "2026-08-12 07:18:55"
+  },
+  {
+    "id": 3,
+    "title": "Editorial & Architectural Studies",
+    "slug": "editorial-architecture",
+    "short_description": "Medium format architectural monograms, interior light studies, and publication campaigns.",
+    "description": "Precise geometric documentation of modernist architecture, darkroom interiors, and luxury estate grounds for global monographs.",
+    "cover_photo": "/uploads/photos/krishna-editorial-01.jpg",
+    "published": 1,
+    "sort_order": 3,
+    "created_at": "2026-08-12 07:18:55",
+    "updated_at": "2026-08-12 07:18:55"
+  },
+  {
+    "id": 4,
+    "title": "Fine Art Darkroom Archival Prints",
+    "slug": "darkroom-archival-prints",
+    "short_description": "Hand-crafted silver gelatin and pigment prints proofed on museum-grade cotton rag papers.",
+    "description": "Every commissioned archive is delivered as a bespoke hand-bound linen box set containing silver gelatin master proofs.",
+    "cover_photo": "/uploads/photos/krishna-portrait-hero.jpeg",
+    "published": 1,
+    "sort_order": 4,
+    "created_at": "2026-08-12 07:18:55",
+    "updated_at": "2026-08-12 07:18:55"
+  }
+]

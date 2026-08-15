@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stillhouse — Darkroom CMS &amp; Media Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/stillhouse.css" />
+<style>
+.admin-tab{ display:none; }
+.admin-tab.active{ display:block; }
+.modal-overlay{ position:fixed;inset:0; background:rgba(29,27,23,0.85); backdrop-filter:blur(12px); z-index:9000; display:none; align-items:center; justify-content:center; padding:24px; }
+.modal-overlay.active{ display:flex; }
+.modal-card{ background:var(--ivory); border:1px solid var(--line); border-radius:4px; width:100%; max-width:680px; max-height:90vh; overflow-y:auto; padding:32px; box-shadow:0 30px 80px -20px rgba(0,0,0,0.4); }
+.admin-media-card{ background:var(--bone); border:1px solid var(--line); border-radius:4px; overflow:hidden; display:flex; flex-direction:column; transition:transform 0.3s var(--ease-cine), box-shadow 0.3s var(--ease-cine); }
+.admin-media-card:hover{ transform:translateY(-2px); box-shadow:0 12px 30px -8px rgba(29,27,23,0.12); }
+.admin-media-thumb{ width:100%; aspect-ratio:4/3; object-fit:cover; filter:var(--grade); border-bottom:1px solid var(--line); }
+.admin-media-content{ padding:16px; display:flex; flex-direction:column; gap:8px; flex-grow:1; }
+.dropzone{ border:2px dashed var(--stone-light); border-radius:6px; padding:36px; text-align:center; background:rgba(243,239,230,0.5); cursor:pointer; transition:all 0.3s var(--ease-cine); margin-bottom:20px; }
+.dropzone:hover, .dropzone.dragover{ border-color:var(--moss); background:rgba(103,115,79,0.08); }
+.filter-pill{ font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; padding:6px 14px; border-radius:99px; border:1px solid var(--line); background:var(--ivory); color:var(--ink); cursor:pointer; transition:all 0.3s; }
+.filter-pill:hover, .filter-pill.active{ background:var(--ink); color:var(--ivory); border-color:var(--ink); }
+</style>
+</head>
+<body class="bg-bone">
+
+<div class="admin-shell">
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="admin-sidebar">
+    <div>
+      <a href="/" class="brand" style="color:var(--ivory);">Stillhouse<small style="color:var(--stone-light);">CMS</small></a>
+      <div class="mono" style="font-size:10px;color:var(--stone-light);margin-top:4px;letter-spacing:0.14em;">DARKROOM ARCHIVE V2</div>
+
+      <nav class="admin-nav">
+        <a href="#photos" class="admin-nav-item active" data-tab="tabPhotos">📷 Media Library &amp; Gallery</a>
+        <a href="#signature" class="admin-nav-item" data-tab="tabSignature">✨ Signature Experiences</a>
+        <a href="#compositions" class="admin-nav-item" data-tab="tabCompositions">🎬 Dynamic Compositions</a>
+        <a href="#homepage" class="admin-nav-item" data-tab="tabHomepage">🏠 Homepage Sections</a>
+        <a href="#projects" class="admin-nav-item" data-tab="tabProjects">📁 Editorial Projects</a>
+        <a href="#galleries" class="admin-nav-item" data-tab="tabGalleries">🔒 Client Archives</a>
+        <a href="#enquiries" class="admin-nav-item" data-tab="tabEnquiries">
+          ✉️ Inquiries &amp; Leads <span id="navUnreadBadge" class="badge badge-published" style="display:none;margin-left:auto;">0</span>
+        </a>
+        <a href="#overview" class="admin-nav-item" data-tab="tabOverview">📊 Production Overview</a>
+      </nav>
+    </div>
+
+    <div>
+      <div class="mono" style="font-size:11px;color:var(--stone-light);margin-bottom:12px;" id="adminUserLabel">Logged in as Photographer</div>
+      <a href="/" target="_blank" class="liquid-button liquid-button-light sheen magnetic" style="width:100%;justify-content:center;margin-bottom:8px;">👁 Preview Website</a>
+      <button id="logoutBtn" class="admin-nav-item" style="padding-left:0;color:#f88;width:100%;text-align:left;margin-top:8px;">Sign Out</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="admin-main">
+    
+    <!-- 1. MEDIA LIBRARY & GALLERY TAB (DEFAULT ACTIVE) -->
+    <section id="tabPhotos" class="admin-tab active">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:16px;">
+        <div>
+          <div class="eyebrow">Studio Darkroom</div>
+          <h1 class="serif" style="font-size:32px;">Visual Media Library &amp; Gallery CMS</h1>
+        </div>
+        <div style="display:flex;gap:12px;">
+          <button id="openPhotoUploadModalBtn" class="liquid-button sheen magnetic">+ Upload Photographs</button>
+        </div>
+      </div>
+
+      <!-- SEARCH & FILTER TOOLBAR -->
+      <div class="admin-card" style="margin-bottom:24px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px;flex-wrap:wrap;">
+          <input type="text" id="photoSearchInput" class="form-input" placeholder="Search by title, category, tags, or location..." style="max-width:380px;" />
+          <div class="mono" style="font-size:11px;color:var(--stone);">Showing <span id="visiblePhotosCount">0</span> photographs</div>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;" id="photoFilterPills">
+          <button class="filter-pill active" data-filter="all">All</button>
+          <button class="filter-pill" data-filter="published">Published</button>
+          <button class="filter-pill" data-filter="draft">Drafts</button>
+          <button class="filter-pill" data-filter="in_gallery">In Gallery</button>
+          <button class="filter-pill" data-filter="not_in_gallery">Not In Gallery</button>
+          <button class="filter-pill" data-filter="featured">Featured</button>
+          <button class="filter-pill" data-filter="unused">Unused Archive</button>
+          <button class="filter-pill" data-filter="cat_Wedding">Wedding</button>
+          <button class="filter-pill" data-filter="cat_Pre-Wedding">Pre-Wedding</button>
+          <button class="filter-pill" data-filter="cat_Portraiture">Portraiture</button>
+          <button class="filter-pill" data-filter="cat_Editorial">Editorial</button>
+          <button class="filter-pill" data-filter="cat_Commercial">Commercial</button>
+          <button class="filter-pill" data-filter="cat_Architecture">Architecture</button>
+        </div>
+      </div>
+
+      <div class="admin-card" style="margin-bottom:24px;">
+        <div class="mono" style="font-size:11px;color:var(--stone);margin-bottom:16px;">DRAG &amp; DROP CARDS TO REORDER GALLERY PRESENTATION</div>
+        <div id="adminPhotoCardsContainer" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));gap:20px;">
+          <!-- Dynamically loaded photo cards with thumbnail dominance -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.5. SIGNATURE EXPERIENCES CMS TAB -->
+    <section id="tabSignature" class="admin-tab">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+        <div>
+          <div class="eyebrow">Curated Showcase</div>
+          <h1 class="serif" style="font-size:32px;">Signature Experiences Manager</h1>
+        </div>
+        <button id="openSigModalBtn" class="liquid-button sheen magnetic">+ Add Signature Panel</button>
+      </div>
+
+      <div class="admin-card">
+        <div class="mono" style="font-size:11px;color:var(--stone);margin-bottom:16px;">SHOWCASE PANELS DISPLAYED AT THE END OF THE HOMEPAGE BEFORE CONTACT</div>
+        <div id="adminSigExpListContainer" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));gap:20px;">
+          <!-- Dynamically loaded signature panels -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. COMPOSITIONS CMS TAB -->
+    <section id="tabCompositions" class="admin-tab">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+        <div>
+          <div class="eyebrow">Visual Storytelling</div>
+          <h1 class="serif" style="font-size:32px;">Dynamic Compositions Editor</h1>
+        </div>
+        <button id="openCompModalBtn" class="liquid-button sheen magnetic">+ Create Composition</button>
+      </div>
+
+      <div class="admin-card">
+        <div class="mono" style="font-size:11px;color:var(--stone);margin-bottom:16px;">DRAG AND DROP CARDS TO REORDER LIVE WEBSITE PRESENTATION</div>
+        <div id="adminCompsListContainer" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));gap:20px;">
+          <!-- Dynamically loaded compositions -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HOMEPAGE SECTIONS CMS TAB -->
+    <section id="tabHomepage" class="admin-tab">
+      <div class="eyebrow" style="margin-bottom:12px;">Website Copy &amp; Imagery</div>
+      <h1 class="serif" style="font-size:32px;margin-bottom:24px;">Homepage Section Manager</h1>
+      <div class="admin-card">
+        <form id="homepageCmsForm">
+          <div class="form-group">
+            <label class="form-label" for="hp_heroHeadline">Hero Line 1</label>
+            <input type="text" id="hp_heroHeadline" class="form-input" value="Light, held" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="hp_heroSub">Hero Subtitle</label>
+            <textarea id="hp_heroSub" class="form-textarea" rows="3">A studio for fine art, editorial and wedding photography — built around waiting for the moment that refuses to end.</textarea>
+          </div>
+          <button type="submit" class="liquid-button sheen magnetic">Save Section Updates &rarr;</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4. EDITORIAL PROJECTS TAB -->
+    <section id="tabProjects" class="admin-tab">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+        <div>
+          <div class="eyebrow">Archive Stories</div>
+          <h1 class="serif" style="font-size:32px;">Editorial Monograms</h1>
+        </div>
+      </div>
+      <div class="admin-card">
+        <div id="adminProjectsContainer"></div>
+      </div>
+    </section>
+
+    <!-- 5. CLIENT GALLERIES TAB -->
+    <section id="tabGalleries" class="admin-tab">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+        <div>
+          <div class="eyebrow">Client Delivery</div>
+          <h1 class="serif" style="font-size:32px;">Private Client Archives</h1>
+        </div>
+      </div>
+      <div class="admin-card">
+        <div id="adminGalleriesContainer"></div>
+      </div>
+    </section>
+
+    <!-- 6. ENQUIRIES TAB -->
+    <section id="tabEnquiries" class="admin-tab">
+      <div class="eyebrow" style="margin-bottom:12px;">Booking Pipeline</div>
+      <h1 class="serif" style="font-size:32px;margin-bottom:24px;">Client Inquiries &amp; Leads</h1>
+      <div class="admin-card">
+        <div id="adminEnquiriesContainer"></div>
+      </div>
+    </section>
+
+    <!-- 7. OVERVIEW METRICS TAB -->
+    <section id="tabOverview" class="admin-tab">
+      <div class="eyebrow" style="margin-bottom:12px;">Studio Metrics</div>
+      <h1 class="serif" style="font-size:36px;margin-bottom:28px;">Production Overview</h1>
+
+      <div class="admin-stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Photographs</div>
+          <div class="stat-number" id="statTotalPhotos">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Published Photographs</div>
+          <div class="stat-number" id="statPubPhotos">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Dynamic Compositions</div>
+          <div class="stat-number" id="statTotalComps" style="color:var(--moss-bright);">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">New Enquiries</div>
+          <div class="stat-number" id="statNewEnquiries" style="color:var(--clay);">0</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- MULTI-FILE PHOTO UPLOAD MODAL -->
+<div class="modal-overlay" id="photoUploadModal">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+      <h3 class="serif" style="font-size:24px;">Batch Upload Photographs</h3>
+      <span class="mono" style="cursor:pointer;font-size:22px;" onclick="closeModal('photoUploadModal')">&times;</span>
+    </div>
+
+    <!-- DROPZONE -->
+    <div class="dropzone" id="photoDropzone">
+      <div class="serif" style="font-size:20px;margin-bottom:8px;">+ DROP PHOTOGRAPHS HERE</div>
+      <div class="mono" style="font-size:11px;color:var(--stone);">Or click to select multiple image files (JPEG, PNG, WEBP)</div>
+      <input type="file" id="batchFileInput" multiple accept="image/*" style="display:none;" />
+    </div>
+
+    <div id="uploadQueueContainer" style="display:flex;flex-direction:column;gap:10px;max-height:220px;overflow-y:auto;margin-bottom:20px;">
+      <!-- Upload Queue Items -->
+    </div>
+
+    <div style="display:flex;gap:12px;justify-content:flex-end;">
+      <button class="liquid-button liquid-button-dark" onclick="closeModal('photoUploadModal')">Cancel</button>
+      <button id="startBatchUploadBtn" class="liquid-button sheen magnetic">Start Upload Queue &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<!-- PHOTO EDIT MODAL -->
+<div class="modal-overlay" id="photoEditModal">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+      <h3 class="serif" style="font-size:24px;">Edit Photograph Metadata</h3>
+      <span class="mono" style="cursor:pointer;font-size:22px;" onclick="closeModal('photoEditModal')">&times;</span>
+    </div>
+    <form id="photoEditForm">
+      <input type="hidden" id="pe_id" />
+      <div style="display:grid;grid-template-columns:140px 1fr;gap:20px;margin-bottom:20px;">
+        <img id="pe_preview" src="" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;border:1px solid var(--line);" />
+        <div>
+          <div class="form-group">
+            <label class="form-label" for="pe_title">Title *</label>
+            <input type="text" id="pe_title" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pe_category">Category</label>
+            <select id="pe_category" class="form-select">
+              <option value="Wedding">Wedding</option>
+              <option value="Pre-Wedding">Pre-Wedding</option>
+              <option value="Portraiture">Portraiture</option>
+              <option value="Editorial">Editorial</option>
+              <option value="Commercial">Commercial</option>
+              <option value="Architecture">Architecture</option>
+              <option value="Fine Art">Fine Art</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="pe_description">Description / Caption</label>
+        <textarea id="pe_description" class="form-textarea" rows="3"></textarea>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div class="form-group">
+          <label class="form-label" for="pe_template">Frame Template</label>
+          <select id="pe_template" class="form-select">
+            <option value="portrait">Portrait Frame (4:5)</option>
+            <option value="landscape">Landscape Frame (16:10)</option>
+            <option value="editorial">Editorial Monograph (3:4)</option>
+            <option value="cinematic">Cinematic Wide (16:9)</option>
+            <option value="featured">Featured Spanning Frame (2x2)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="pe_location">Location</label>
+          <input type="text" id="pe_location" class="form-input" placeholder="London, UK" />
+        </div>
+      </div>
+
+      <div style="display:flex;gap:20px;margin-bottom:20px;padding:16px;background:var(--bone);border-radius:4px;">
+        <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-family:'Space Mono',monospace;cursor:pointer;">
+          <input type="checkbox" id="pe_published" /> Published
+        </label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-family:'Space Mono',monospace;cursor:pointer;">
+          <input type="checkbox" id="pe_in_gallery" /> Visible in Gallery
+        </label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-family:'Space Mono',monospace;cursor:pointer;">
+          <input type="checkbox" id="pe_featured" /> Featured Item
+        </label>
+      </div>
+
+      <div style="display:flex;gap:12px;justify-content:flex-end;">
+        <button type="button" class="liquid-button liquid-button-dark" onclick="closeModal('photoEditModal')">Cancel</button>
+        <button type="submit" class="liquid-button sheen magnetic">Save Changes &rarr;</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/js/admin.js"></script>
+</body>
+</html>

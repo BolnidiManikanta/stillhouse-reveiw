@@ -1,0 +1,47 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/admin/login"
+  to = "/admin-login.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/dashboard"
+  to = "/admin-dashboard.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin-login.html"
+  status = 200
+
+[[redirects]]
+  from = "/api/photos"
+  to = "/api/photos.json"
+  status = 200
+
+[[redirects]]
+  from = "/api/services"
+  to = "/api/services.json"
+  status = 200
+
+[[redirects]]
+  from = "/api/projects"
+  to = "/api/projects.json"
+  status = 200
+
+[[redirects]]
+  from = "/api/videos"
+  to = "/api/videos.json"
+  status = 200
+
+[[redirects]]
+  from = "/api/testimonials"
+  to = "/api/testimonials.json"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

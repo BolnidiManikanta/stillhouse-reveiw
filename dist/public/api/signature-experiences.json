@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "title": "The Amalfi Elegance",
+    "category": "WEDDINGS",
+    "description": "An intimate cliffside celebration overlooking the Tyrrhenian Sea, captured in soft Mediterranean light and timeless film tones.",
+    "image_path": "/uploads/photos/krishna-ref-photo-007.jpg",
+    "location": "Positano, Italy",
+    "featured": 1,
+    "published": 1,
+    "sort_order": 1,
+    "created_at": "2026-08-14 05:28:22",
+    "updated_at": "2026-08-14 05:28:22"
+  },
+  {
+    "id": 2,
+    "title": "Château de Chantilly",
+    "category": "DESTINATION STORIES",
+    "description": "A grand royal estate romance framed by classical French architecture, reflective grand canals, and dusk champagne glow.",
+    "image_path": "/uploads/photos/krishna-ref-photo-008.jpg",
+    "location": "Chantilly, France",
+    "featured": 1,
+    "published": 1,
+    "sort_order": 2,
+    "created_at": "2026-08-14 05:28:22",
+    "updated_at": "2026-08-14 05:28:22"
+  },
+  {
+    "id": 3,
+    "title": "Kyoto Sanctuary",
+    "category": "EDITORIAL PORTRAITS",
+    "description": "Quiet morning ceremony studies tucked within bamboo groves and historic wooden shrines in the ancient capital.",
+    "image_path": "/uploads/photos/krishna-ref-photo-009.jpg",
+    "location": "Kyoto, Japan",
+    "featured": 1,
+    "published": 1,
+    "sort_order": 3,
+    "created_at": "2026-08-14 05:28:22",
+    "updated_at": "2026-08-14 05:28:22"
+  },
+  {
+    "id": 4,
+    "title": "Highland Reverie",
+    "category": "ENGAGEMENTS",
+    "description": "Atmospheric mist and dramatic mountain crests setting the scene for an editorial pre-wedding journey.",
+    "image_path": "/uploads/photos/krishna-ref-photo-010.jpg",
+    "location": "Isle of Skye, Scotland",
+    "featured": 1,
+    "published": 1,
+    "sort_order": 4,
+    "created_at": "2026-08-14 05:28:22",
+    "updated_at": "2026-08-14 05:28:22"
+  },
+  {
+    "id": 5,
+    "title": "Santorini Twilight",
+    "category": "PRE-WEDDINGS",
+    "description": "Sculptural white marble terraces bathed in golden hour warmth, reflecting volcanic coastlines.",
+    "image_path": "/uploads/photos/krishna-ref-photo-011.jpg",
+    "location": "Oia, Greece",
+    "featured": 1,
+    "published": 1,
+    "sort_order": 5,
+    "created_at": "2026-08-14 05:28:22",
+    "updated_at": "2026-08-14 05:28:22"
+  },
+  {
+    "id": 6,
+    "title": "Tuscan Sunsets",
+    "category": "WEDDING FILMS",
+    "description": "Rolling cypress-lined hills and centuries-old vineyards providing an ethereal backdrop for fine-art videography.",
+    "image_path": "/uploads/photos/krishna-ref-photo-012.jpg",
+    "location": "Val d’Orcia, Italy",
+    "featured": 1,
+    "published": 1,
+    "sort_order": 6,
+    "created_at": "2026-08-14 05:28:22",
+    "updated_at": "2026-08-14 05:28:22"
+  }
+]

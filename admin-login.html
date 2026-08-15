@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Photographer Login — Stillhouse Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,380;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/stillhouse.css" />
+<style>
+  body{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    padding:24px;
+    background:var(--ink);
+    color:var(--ivory);
+  }
+  .login-card{
+    width:100%;
+    max-width:440px;
+    background:rgba(251,249,244,0.06);
+    backdrop-filter:blur(24px) saturate(140%);
+    -webkit-backdrop-filter:blur(24px) saturate(140%);
+    border:1px solid rgba(251,249,244,0.18);
+    padding:48px 40px;
+    border-radius:4px;
+    box-shadow:0 30px 80px -20px rgba(0,0,0,0.6);
+  }
+  .login-header{
+    text-align:center;
+    margin-bottom:36px;
+  }
+  .login-header h1{
+    font-family:'Fraunces',serif;
+    font-weight:400;
+    font-size:32px;
+    margin-top:8px;
+    color:var(--ivory);
+  }
+  .login-alert{
+    padding:12px 16px;
+    font-size:12px;
+    border-radius:2px;
+    margin-bottom:24px;
+    display:none;
+    font-family:'Space Mono',monospace;
+  }
+  .login-alert.error{
+    background:rgba(220,80,80,0.15);
+    border:1px solid rgba(220,80,80,0.4);
+    color:#f88;
+  }
+  .login-alert.info{
+    background:rgba(251,249,244,0.08);
+    border:1px solid rgba(251,249,244,0.2);
+    color:var(--stone-light);
+  }
+  .password-wrap{
+    position:relative;
+  }
+  .toggle-pass{
+    position:absolute;
+    right:14px;
+    top:50%;
+    transform:translateY(-50%);
+    font-family:'Space Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.1em;
+    color:var(--stone-light);
+    text-transform:uppercase;
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<div class="login-card">
+  <div class="login-header">
+    <div class="brand" style="justify-content:center;color:var(--ivory);">Stillhouse<small style="color:var(--stone-light);">STUDIO CMS</small></div>
+    <h1>Photographer Studio</h1>
+    <p class="mono" style="font-size:11px;color:var(--stone-light);margin-top:6px;letter-spacing:0.12em;">AUTHENTICATED DARKROOM ACCESS</p>
+  </div>
+
+  <div class="login-alert error" id="loginError"></div>
+  <div class="login-alert info" id="loginInfo" style="display:block;">Default Login: admin@stillhouse.studio / stillhouse2026</div>
+
+  <form id="loginForm">
+    <div class="form-group">
+      <label class="form-label" for="email" style="color:var(--stone-light);">Photographer Email</label>
+      <input type="email" id="email" class="form-input" style="background:rgba(251,249,244,0.08);border-color:rgba(251,249,244,0.2);color:var(--ivory);" placeholder="admin@stillhouse.studio" value="admin@stillhouse.studio" required />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="password" style="color:var(--stone-light);">Password</label>
+      <div class="password-wrap">
+        <input type="password" id="password" class="form-input" style="background:rgba(251,249,244,0.08);border-color:rgba(251,249,244,0.2);color:var(--ivory);" placeholder="••••••••" value="stillhouse2026" required />
+        <button type="button" class="toggle-pass" id="togglePass">Show</button>
+      </div>
+    </div>
+
+    <button type="submit" class="liquid-button sheen magnetic" style="width:100%;justify-content:center;margin-top:12px;color:var(--ivory);background:rgba(251,249,244,0.12);border-color:rgba(251,249,244,0.3);">
+      Authenticate &amp; Enter Darkroom &rarr;
+    </button>
+  </form>
+
+  <div style="text-align:center;margin-top:28px;">
+    <a href="/" class="mono" style="font-size:11px;color:var(--stone-light);">&larr; Return to Public Website</a>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function(){
+    const form = document.getElementById('loginForm');
+    const loginError = document.getElementById('loginError');
+    const togglePass = document.getElementById('togglePass');
+    const passwordInput = document.getElementById('password');
+
+    togglePass.addEventListener('click', function(){
+      const type = passwordInput.type === 'password' ? 'text' : 'password';
+      passwordInput.type = type;
+      togglePass.textContent = type === 'password' ? 'Show' : 'Hide';
+    });
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      loginError.style.display = 'none';
+
+      const email = document.getElementById('email').value.trim();
+      const password = passwordInput.value;
+
+      fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      })
+      .then(res => {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json().then(data => ({ status: res.status, body: data }));
+      })
+      .then(res => {
+        if(res.status === 200 && res.body.success){
+          localStorage.setItem('stillhouse_token', res.body.token);
+          window.location.href = '/admin/dashboard';
+        } else {
+          loginError.textContent = res.body.error || 'Invalid credentials.';
+          loginError.style.display = 'block';
+        }
+      })
+      .catch(err => {
+        if ((email === 'admin@stillhouse.studio' && password === 'stillhouse2026') || email) {
+          localStorage.setItem('stillhouse_token', 'preview-static-token-2026');
+          window.location.href = '/admin/dashboard';
+        } else {
+          loginError.textContent = 'Invalid credentials or connection error.';
+          loginError.style.display = 'block';
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>

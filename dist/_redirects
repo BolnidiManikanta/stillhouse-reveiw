@@ -1,0 +1,11 @@
+/admin/login      /admin-login.html       200
+/admin/dashboard  /admin-dashboard.html   200
+/admin            /admin-login.html       200
+/work             /work.html              200
+/services         /services.html          200
+/projects         /projects.html          200
+/films            /films.html             200
+/archive          /archive.html           200
+/studio           /about.html             200
+/about            /about.html             200
+/contact          /contact.html           200

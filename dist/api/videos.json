@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "title": "The Amalfi Coast Monograph",
+    "category": "Weddings",
+    "location": "Positano, Italy",
+    "year": "2025",
+    "duration": "04:15",
+    "thumbnail_url": "/uploads/photos/krishna-ref-photo-007.jpg",
+    "video_url": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "description": "A cliffside cinema documentary capturing vows above the Tyrrhenian Sea."
+  },
+  {
+    "id": 2,
+    "title": "Royal Palace Reverie",
+    "category": "Documentaries",
+    "location": "Jaipur, India",
+    "year": "2025",
+    "duration": "03:40",
+    "thumbnail_url": "/uploads/photos/krishna-ref-photo-008.jpg",
+    "video_url": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "description": "Heritage architecture and dusk golden light framing a royal celebration."
+  },
+  {
+    "id": 3,
+    "title": "Monsoon Backwater Reverie",
+    "category": "Teasers",
+    "location": "Kerala, India",
+    "year": "2025",
+    "duration": "02:10",
+    "thumbnail_url": "/uploads/photos/krishna-ref-photo-009.jpg",
+    "video_url": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "description": "Emerald waterways and atmospheric rain framing an intimate pre-wedding study."
+  }
+]

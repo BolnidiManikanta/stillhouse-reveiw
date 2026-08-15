@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title id="svcPageTitle">Service Detail — Stillhouse Studio</title>
+<meta id="svcPageDesc" name="description" content="Dedicated photography service details and commission workflow." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,380;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/stillhouse.css" />
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"><span id="curLabel">View</span></div>
+
+<!-- NAV -->
+<header id="nav" class="scrolled">
+  <a href="/" class="brand">Stillhouse<small>COMMISSION</small></a>
+  <nav class="links">
+    <a href="/work">Work</a>
+    <a href="/services" style="color:var(--ink);font-weight:500;">Services</a>
+    <a href="/projects">Projects</a>
+    <a href="/films">Films</a>
+    <a href="/about">Studio</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <a href="/admin/login" class="nav-cta sheen magnetic studio-auth-btn" style="border-color:var(--stone-light);color:var(--stone);">Studio Login</a>
+    <a href="/contact" class="nav-cta sheen magnetic">Enquire</a>
+    <button class="mobile-nav-toggle" id="mobileNavToggle">Menu</button>
+  </div>
+</header>
+
+<!-- Mobile Navigation Menu Overlay -->
+<div class="mobile-menu-overlay" id="mobileMenuOverlay">
+  <a href="/">Home</a>
+  <a href="/work">Selected Work</a>
+  <a href="/services">Services</a>
+  <a href="/projects">Editorial Projects</a>
+  <a href="/films">Films</a>
+  <a href="/about">The Studio</a>
+  <a href="/contact">Enquire</a>
+  <a href="/admin/login" class="studio-auth-btn" style="font-size:18px;color:var(--stone);margin-top:20px;">Studio Login</a>
+</div>
+
+<!-- SERVICE DETAIL HERO -->
+<section class="pad" style="padding-top:160px;padding-bottom:60px;">
+  <div class="wrap">
+    <a href="/services" class="mono" style="font-size:11px;color:var(--stone);letter-spacing:0.1em;display:inline-block;margin-bottom:20px;">← Back to Services</a>
+    <div class="eyebrow" id="svcCategory" style="margin-bottom:16px;">COMMISSION DETAIL</div>
+    <h1 class="serif" id="svcTitle" style="font-size:clamp(40px,6vw,84px);line-height:1;margin-bottom:24px;">
+      Loading Service...
+    </h1>
+    <p class="mono" id="svcPrice" style="font-size:14px;color:var(--moss-bright);margin-bottom:32px;"></p>
+    <p id="svcDesc" style="max-width:680px;font-size:18px;line-height:1.7;color:var(--ink-soft);"></p>
+  </div>
+</section>
+
+<!-- WORKFLOW & DELIVERABLES -->
+<section class="pad" style="padding-top:0;">
+  <div class="wrap">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:48px 0;">
+      <div>
+        <div class="mono" style="font-size:11px;color:var(--clay);margin-bottom:12px;">CLIENT WORKFLOW</div>
+        <div id="svcProcess" style="font-size:15px;line-height:1.7;color:var(--stone);"></div>
+      </div>
+      <div>
+        <div class="mono" style="font-size:11px;color:var(--clay);margin-bottom:12px;">ARCHIVAL DELIVERABLES</div>
+        <div id="svcDeliverables" style="font-size:15px;line-height:1.7;color:var(--stone);"></div>
+      </div>
+    </div>
+
+    <!-- GALLERY OF SERVICE SAMPLE PHOTOS -->
+    <div style="margin-top:60px;">
+      <div class="eyebrow" style="margin-bottom:24px;">Commission Proofs</div>
+      <div class="work-grid" id="svcPhotosGrid">
+        <!-- Hydrated dynamically -->
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:80px;" data-reveal>
+      <a id="svcCta" href="/contact" class="cta-pill sheen magnetic">Initiate Booking Enquiry →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="brand">Stillhouse<small>STUDIO</small></div>
+      <p class="footer-copy">Independent photography studio dedicated to fine art, editorial, and wedding documentary.</p>
+    </div>
+    <div>
+      <div class="footer-nav-title mono">Navigation</div>
+      <div class="footer-links">
+        <a href="/work">Work Archive</a>
+        <a href="/services">Services &amp; Pricing</a>
+        <a href="/projects">Editorial Stories</a>
+        <a href="/films">Motion Showcase</a>
+        <a href="/about">About Studio</a>
+        <a href="/contact">Booking Contact</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-nav-title mono">Studio Access</div>
+      <div class="footer-links">
+        <a href="/admin/login" class="studio-auth-btn">Studio Login</a>
+        <a href="/contact">Client Portal</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom mono">
+    <span>&copy; 2026 Stillhouse Studio. All Rights Reserved.</span>
+    <span>London &mdash; Paris &mdash; New York</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="/js/stillhouse.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function(){
+    const pathParts = window.location.pathname.split('/');
+    const slug = pathParts[pathParts.length - 1];
+
+    fetch(`/api/services/${slug}`)
+      .then(res => res.json())
+      .then(svc => {
+        if(svc){
+          document.getElementById('svcPageTitle').textContent = `${svc.title} — Stillhouse Studio`;
+          document.getElementById('svcTitle').textContent = svc.title;
+          document.getElementById('svcPrice').textContent = svc.price_starting || 'Inquire for pricing';
+          document.getElementById('svcDesc').textContent = svc.description;
+          document.getElementById('svcProcess').innerHTML = `<p>${(svc.process || 'Consultation -> Scouting -> Capture -> Darkroom Curation -> Gallery Delivery').replace(/\n/g, '</p><p>')}</p>`;
+          document.getElementById('svcDeliverables').innerHTML = `<p>${(svc.deliverables || 'Medium format digital suite, silver gelatin proofs, digital archive.').replace(/\n/g, '</p><p>')}</p>`;
+          document.getElementById('svcCta').href = `/contact?service=${encodeURIComponent(svc.title)}`;
+
+          if(svc.photos && svc.photos.length > 0){
+            const grid = document.getElementById('svcPhotosGrid');
+            grid.innerHTML = svc.photos.map((p, idx) => `
+              <div class="frame portrait tilt clip" data-reveal style="grid-column: span 6;">
+                <div class="frame-inner">
+                  <img src="${p.file_path}" alt="${p.title}" loading="lazy" />
+                  <div class="cap"><span class="title">${p.title}</span></div>
+                </div>
+              </div>
+            `).join('');
+          }
+
+          if(window.stillhouseEngine && window.stillhouseEngine.reinit){
+            window.stillhouseEngine.reinit();
+          }
+        }
+      }).catch(e => console.error(e));
+  });
+</script>
+</body>
+</html>
